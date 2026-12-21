@@ -2,15 +2,14 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Apollo Mission Modes Simulator</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS 3.4 đã biên dịch sẵn (chỉ các lớp trang này dùng), không cần tải trình biên dịch -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.static{position:static}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-4{right:1rem}.top-20{top:5rem}.z-0{z-index:0}.z-10{z-index:10}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.me-1{margin-inline-end:.25rem}.ms-1{margin-inline-start:.25rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-2{height:.5rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[48px\]{min-height:48px}.w-0{width:0}.w-10{width:2.5rem}.w-2{width:.5rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-none{flex:none}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-y-2{row-gap:.5rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-x-5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem*var(--tw-space-x-reverse));margin-left:calc(1.25rem*(1 - var(--tw-space-x-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-cyan-500\/40{border-color:rgba(6,182,212,.4)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-slate-700\/60{border-color:rgba(51,65,85,.6)}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-500\/20{background-color:rgba(6,182,212,.2)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgba(34,211,238,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgba(6,182,212,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-sky-300{--tw-gradient-to:rgba(125,211,252,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#7dd3fc var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-indigo-400{--tw-gradient-to:#818cf8 var(--tw-gradient-to-position)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-2{padding-bottom:.5rem}.pl-3{padding-left:.75rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-cyan-500\/30{--tw-shadow-color:rgba(6,182,212,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgba(16,185,129,.2);--tw-shadow:var(--tw-shadow-colored)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-cyan-400:hover{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:cursor-grabbing:active{cursor:grabbing}</style>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
-    
     body {
       font-family: 'Inter', sans-serif;
       background-color: #050811;
@@ -48,6 +47,59 @@
       box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
     }
 
+    i.fa-solid { display: inline-block; line-height: 1; font-style: normal; }
+    i.fa-solid svg { height: 1em; width: auto; fill: currentColor; vertical-align: -0.125em; overflow: visible; }
+
+    /* ===== Bố cục co giãn: PC rộng / khung nhúng Notion / điện thoại ===== */
+    html, body { height: 100%; }
+    body { height: 100vh; height: 100dvh; width: 100%; }
+    button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    #spaceCanvas { touch-action: none; }
+    .embedded #spaceCanvas { touch-action: pan-y; }   /* nhúng trong Notion: vuốt dọc vẫn cuộn được trang */
+    /* Notion trên điện thoại đặt nút ••• ở góc phải trên của khung nhúng: chừa chỗ cho nó */
+    @media (pointer: coarse) { .embedded #topbar { padding-right: 44px !important; } }
+    .screen-locked #spaceCanvas { touch-action: auto; }
+    .sm-only { display: none !important; }
+
+    @media (max-width: 1023px), (max-height: 520px) {
+      .sm-only { display: flex !important; }
+      .lg-only { display: none !important; }
+      #topbar { padding: 8px; flex-direction: column; align-items: stretch; gap: 6px; }
+      #header-wrap { align-items: center; }
+      #header-card { padding: 6px 10px; border-radius: 10px; max-width: none; flex: 1; }
+      #header-card > div { margin: 0; }
+      #header-card h1 { font-size: 13px; }
+      #header-card p { display: none; }
+      #mode-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+      #mode-tabs button { justify-content: center; padding: 0 4px; min-height: 34px; }
+      #side { position: static; width: auto; align-items: stretch; padding: 0 8px; gap: 0; z-index: 10; }
+      #side-panel-content { gap: 6px; }
+      #step-card { padding: 8px 10px; }
+      #step-card .card-head { margin: 0; padding: 0; border: 0; }
+      #step-card .card-head > .kicker { display: none; }
+      #step-title { font-size: 13px; margin: 0; flex: 1; min-width: 0; }
+      #step-desc { font-size: 12px; line-height: 1.4; min-height: 0; margin-top: 3px; }
+      #step-card .bar { margin-top: 6px; height: 4px; }
+      #hardware-card { padding: 8px 10px; max-height: 34dvh; overflow-y: auto; }
+      #side:not(.open) #hardware-card { display: none; }
+      #details-btn { min-height: 28px; padding: 0 8px; align-items: center; gap: 4px; }
+      #bottombar { padding: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); margin-top: auto; }
+      #toolbar { padding: 6px; gap: 6px; flex-wrap: nowrap; width: 100%; max-width: 440px; justify-content: space-between; border-radius: 14px; }
+      #toolbar > * { margin: 0 !important; }
+      #toolbar .group { border: 0; padding: 0; margin: 0; gap: 6px; }
+      #toolbar .group > * { margin: 0 !important; }
+      #toolbar button { min-width: 40px; height: 40px; padding: 0 8px; justify-content: center; align-items: center; display: flex; }
+    }
+    @media (max-width: 350px) { #toolbar { gap: 3px; padding: 5px; } #toolbar .group { gap: 3px; } #toolbar button { min-width: 38px; padding: 0 6px; } }
+    /* Khung thấp (điện thoại nằm ngang, khung Notion thấp): hai cột phía trên */
+    @media (max-height: 520px) and (min-width: 560px) {
+      #topbar { flex-direction: row; padding-bottom: 6px; }
+      #header-wrap { flex: none; }
+      #mode-tabs { flex: 1; }
+    }
+    @media (max-height: 460px) and (max-width: 559px) { #header-wrap { display: none; } }
+    @media (max-height: 460px) { #side:not(.open) #step-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
     /* Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -62,7 +114,7 @@
     }
   </style>
 </head>
-<body class="h-screen w-screen relative select-none bg-slate-950 text-slate-100 flex flex-col justify-between overflow-hidden">
+<body class="relative select-none bg-slate-950 text-slate-100 flex flex-col justify-between overflow-hidden">
 
   <!-- CANVAS BACKGROUND -->
   <div class="absolute inset-0 z-0">
@@ -70,8 +122,8 @@
   </div>
 
   <!-- TOP OVERLAY / HEADER -->
-  <header class="relative z-10 p-4 flex justify-between items-start pointer-events-none">
-    <div class="flex items-start space-x-2 pointer-events-auto">
+  <header id="topbar" class="relative z-10 p-4 flex justify-between items-start pointer-events-none">
+    <div id="header-wrap" class="flex items-start space-x-2 pointer-events-auto">
       <div id="header-card" class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-slate-700/60 shadow-xl max-w-md transition-all duration-300">
         <div class="flex items-center space-x-3 mb-1">
           <i class="fa-solid font-bold text-cyan-400 text-xl fa-shuttle-space"></i>
@@ -83,60 +135,62 @@
           Mô phỏng 2D tương tác 4 phương án đưa con người lên Mặt Trăng (Direct Ascent, EOR, LSR & LOR) theo dự án Apollo.
         </p>
       </div>
-      <button onclick="toggleHeaderCard()" class="glass-button p-2 rounded-xl text-slate-300 hover:text-white" title="Ẩn/Hiện Tiêu Đề">
+      <button onclick="toggleHeaderCard()" class="lg-only glass-button p-2 rounded-xl text-slate-300 hover:text-white" title="Ẩn/Hiện Tiêu Đề">
         <i id="toggle-header-icon" class="fa-solid fa-eye-slash text-xs"></i>
       </button>
     </div>
 
     <!-- Mode Select Tabs Top Right -->
-    <div class="pointer-events-auto flex flex-wrap gap-2 glass-panel p-1.5 rounded-xl">
-      <button id="btn-da" onclick="selectMode('da')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
+    <div id="mode-tabs" class="pointer-events-auto flex flex-wrap gap-2 glass-panel p-1.5 rounded-xl" role="group" aria-label="Phương án">
+      <button id="btn-da" aria-label="1. Direct Ascent (DA)" onclick="selectMode('da')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-        <span>1. Direct Ascent (DA)</span>
+        <span class="lg-only">1. Direct Ascent (DA)</span><span class="sm-only">DA</span>
       </button>
-      <button id="btn-eor" onclick="selectMode('eor')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
+      <button id="btn-eor" aria-label="2. Earth Orbit (EOR)" onclick="selectMode('eor')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-        <span>2. Earth Orbit (EOR)</span>
+        <span class="lg-only">2. Earth Orbit (EOR)</span><span class="sm-only">EOR</span>
       </button>
-      <button id="btn-lsr" onclick="selectMode('lsr')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
+      <button id="btn-lsr" aria-label="3. Lunar Surface (LSR)" onclick="selectMode('lsr')" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>3. Lunar Surface (LSR)</span>
+        <span class="lg-only">3. Lunar Surface (LSR)</span><span class="sm-only">LSR</span>
       </button>
-      <button id="btn-lor" onclick="selectMode('lor')" class="glass-button active px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
+      <button id="btn-lor" aria-label="4. Lunar Orbit (LOR)" onclick="selectMode('lor')" class="glass-button active px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-        <span>4. Lunar Orbit (LOR)</span>
+        <span class="lg-only">4. Lunar Orbit (LOR)</span><span class="sm-only">LOR</span>
       </button>
     </div>
   </header>
 
   <!-- RIGHT SIDE INFO CONTAINER -->
-  <div class="absolute right-4 top-20 z-10 w-80 pointer-events-auto flex flex-col items-end gap-2">
+  <div id="side" class="absolute right-4 top-20 z-10 w-80 pointer-events-auto flex flex-col items-end gap-2">
     <!-- Toggle Button to Minimize/Expand All Info Panels -->
-    <button onclick="toggleSidePanel()" class="glass-button px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 text-cyan-300 border border-cyan-500/40 shadow-lg">
+    <button onclick="toggleSidePanel()" class="lg-only glass-button px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 text-cyan-300 border border-cyan-500/40 shadow-lg">
       <i id="toggle-side-icon" class="fa-solid fa-compress"></i>
       <span id="toggle-side-text">Thu Nhỏ Khay Thông Tin</span>
     </button>
 
     <div id="side-panel-content" class="w-full flex flex-col gap-3 transition-all duration-300">
       <!-- Mission Progress Status -->
-      <div class="glass-panel rounded-xl p-4 border border-cyan-500/30">
-        <div class="flex items-center justify-between mb-2 border-b border-slate-700/60 pb-2">
-          <span class="text-xs font-orbitron font-semibold text-cyan-400 tracking-wider">TIẾN TRÌNH NHIỆM VỤ</span>
-          <span id="step-badge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Giai đoạn 1/5</span>
+      <div id="step-card" class="glass-panel rounded-xl p-4 border border-cyan-500/30">
+        <div class="card-head flex items-center justify-between gap-2 mb-2 border-b border-slate-700/60 pb-2">
+          <span class="kicker text-xs font-orbitron font-semibold text-cyan-400 tracking-wider">TIẾN TRÌNH NHIỆM VỤ</span>
+          <span id="step-title-sm" class="sm-only text-[13px] font-bold text-white leading-tight flex-1 min-w-0"></span>
+          <span id="step-badge" class="flex-none whitespace-nowrap px-2 py-0.5 text-[10px] font-bold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Giai đoạn 1/5</span>
+          <button id="details-btn" onclick="toggleDetails()" class="sm-only flex-none glass-button rounded-lg text-[11px] font-semibold text-cyan-300" aria-expanded="false" aria-controls="hardware-card">Cấu trúc tàu</button>
         </div>
-        <h2 id="step-title" class="text-sm font-bold text-white mb-1">Cất cánh từ Trái Đất</h2>
+        <h2 id="step-title" class="lg-only text-sm font-bold text-white mb-1">Cất cánh từ Trái Đất</h2>
         <p id="step-desc" class="text-xs text-slate-300 leading-relaxed min-h-[48px]">
           Tên lửa chuẩn bị phóng từ Bệ phóng Kennedy.
         </p>
         
         <!-- Progress Bar -->
-        <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+        <div class="bar w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
           <div id="progress-bar" class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-full w-0 transition-all duration-300"></div>
         </div>
       </div>
 
       <!-- Info Box -->
-      <div class="glass-panel rounded-xl p-4">
+      <div id="hardware-card" class="glass-panel rounded-xl p-4">
         <div class="flex items-center justify-between mb-2 border-b border-slate-700/60 pb-2">
           <span class="text-xs font-orbitron font-semibold text-purple-400 tracking-wider">MÔ TẢ CẤU TRÚC TÀU</span>
         </div>
@@ -150,33 +204,34 @@
   </div>
 
   <!-- BOTTOM TOOLBAR -->
-  <footer class="relative z-10 p-4 flex justify-center items-center pointer-events-none">
-    <div class="pointer-events-auto glass-panel px-6 py-3 rounded-2xl flex items-center space-x-5 shadow-2xl border border-slate-700/80 flex-wrap justify-center gap-y-2">
+  <footer id="bottombar" class="relative z-10 p-4 flex justify-center items-center pointer-events-none">
+    <div id="toolbar" class="pointer-events-auto glass-panel px-6 py-3 rounded-2xl flex items-center space-x-5 shadow-2xl border border-slate-700/80 flex-wrap justify-center gap-y-2">
       
       <!-- Play / Pause -->
-      <button id="btn-play" onclick="togglePlay()" class="w-10 h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center justify-center transition shadow-lg shadow-cyan-500/30">
+      <button id="btn-play" onclick="togglePlay()" aria-label="Phát hoặc tạm dừng" class="w-10 h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center justify-center transition shadow-lg shadow-cyan-500/30">
         <i id="play-icon" class="fa-solid fa-pause text-sm"></i>
       </button>
 
       <!-- Replay -->
-      <button onclick="resetSimulation()" class="w-9 h-9 rounded-full glass-button text-slate-300 hover:text-white flex items-center justify-center" title="Bắt đầu lại">
+      <button onclick="resetSimulation()" class="w-9 h-9 rounded-full glass-button text-slate-300 hover:text-white flex items-center justify-center" title="Bắt đầu lại" aria-label="Bắt đầu lại">
         <i class="fa-solid fa-rotate-left text-sm"></i>
       </button>
 
       <!-- Step Navigation -->
-      <div class="flex items-center space-x-1 border-l border-r border-slate-700/80 px-3">
-        <button onclick="prevStep()" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white flex items-center space-x-1">
+      <div class="group flex items-center space-x-1 border-l border-r border-slate-700/80 px-3">
+        <button onclick="prevStep()" aria-label="Lùi một giai đoạn" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white flex items-center space-x-1">
           <i class="fa-solid fa-backward-step"></i>
-          <span class="hidden sm:inline">Lùi</span>
+          <span class="lg-only">Lùi</span>
         </button>
-        <button onclick="nextStep()" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white flex items-center space-x-1">
-          <span class="hidden sm:inline">Tiếp</span>
+        <button onclick="nextStep()" aria-label="Tới giai đoạn tiếp" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white flex items-center space-x-1">
+          <span class="lg-only">Tiếp</span>
           <i class="fa-solid fa-forward-step"></i>
         </button>
       </div>
 
       <!-- Speed Control -->
-      <div class="flex items-center space-x-1">
+      <button id="speed-cycle" onclick="cycleSpeed()" class="sm-only rounded text-xs font-semibold glass-button text-slate-200" aria-label="Đổi tốc độ">1x</button>
+      <div class="lg-only flex items-center space-x-1">
         <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider me-1">Tốc độ:</span>
         <button id="speed-05" onclick="setSpeed(0.5)" class="px-2 py-0.5 rounded text-xs glass-button">0.5x</button>
         <button id="speed-10" onclick="setSpeed(1.0)" class="px-2 py-0.5 rounded text-xs glass-button active">1.0x</button>
@@ -184,20 +239,32 @@
       </div>
 
       <!-- Camera Zoom / Reset & LOCK SCREEN BUTTON -->
-      <div class="flex items-center space-x-2 border-l border-slate-700/80 pl-3">
-        <button id="btn-lock" onclick="toggleScreenLock()" class="px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition border border-rose-500/40 bg-rose-500/10 text-rose-300">
+      <div class="group flex items-center space-x-2 border-l border-slate-700/80 pl-3">
+        <button id="btn-lock" onclick="toggleScreenLock()" title="Khóa hoặc mở kéo và phóng to" aria-label="Khóa hoặc mở kéo và phóng to" class="px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition border border-rose-500/40 bg-rose-500/10 text-rose-300">
           <i id="lock-icon" class="fa-solid fa-lock-open"></i>
-          <span id="lock-text">Màn Hình: Mở</span>
+          <span id="lock-text" class="lg-only">Màn Hình: Mở</span>
         </button>
 
-        <button onclick="resetCamera()" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white" title="Đặt lại góc nhìn">
-          <i class="fa-solid fa-compress me-1"></i>Reset Cam
+        <button onclick="resetCamera()" class="px-2.5 py-1 rounded glass-button text-xs text-slate-300 hover:text-white" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn">
+          <i class="fa-solid fa-compress"></i><span class="lg-only ms-1">Reset Cam</span>
         </button>
       </div>
     </div>
   </footer>
 
   <script>
+    // Biểu tượng từ Font Awesome Free 6.4.0 (fontawesome.com), giấy phép CC BY 4.0, nhúng dạng SVG.
+    const FA_ICONS = {"backward-step":[320,512,"M267.5 440.6c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29V96c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4l-192 160L64 241V96c0-17.7-14.3-32-32-32S0 78.3 0 96V416c0 17.7 14.3 32 32 32s32-14.3 32-32V271l11.5 9.6 192 160z"],"compress":[448,512,"M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V64zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32H96v64c0 17.7 14.3 32 32 32s32-14.3 32-32V352c0-17.7-14.3-32-32-32H32zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H352V64zM320 320c-17.7 0-32 14.3-32 32v96c0 17.7 14.3 32 32 32s32-14.3 32-32V384h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H320z"],"expand":[448,512,"M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z"],"eye":[576,512,"M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"],"eye-slash":[640,512,"M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c8.4-19.3 10.6-41.4 4.8-63.3c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zM373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5L373 389.9z"],"forward-step":[320,512,"M52.5 440.6c-9.5 7.9-22.8 9.7-34.1 4.4S0 428.4 0 416V96C0 83.6 7.2 72.3 18.4 67s24.5-3.6 34.1 4.4l192 160L256 241V96c0-17.7 14.3-32 32-32s32 14.3 32 32V416c0 17.7-14.3 32-32 32s-32-14.3-32-32V271l-11.5 9.6-192 160z"],"lock":[448,512,"M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z"],"lock-open":[576,512,"M352 144c0-44.2 35.8-80 80-80s80 35.8 80 80v48c0 17.7 14.3 32 32 32s32-14.3 32-32V144C576 64.5 511.5 0 432 0S288 64.5 288 144v48H64c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64H352V144z"],"pause":[320,512,"M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z"],"play":[384,512,"M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"],"rotate-left":[512,512,"M48.5 224H40c-13.3 0-24-10.7-24-24V72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8H48.5z"],"shuttle-space":[640,512,"M130 480c40.6 0 80.4-11 115.2-31.9L352 384l-224 0 0 96h2zM352 128L245.2 63.9C210.4 43 170.6 32 130 32h-2v96l224 0zM96 128l0-96H80C53.5 32 32 53.5 32 80v48h8c-22.1 0-40 17.9-40 40v16V328v16c0 22.1 17.9 40 40 40H32v48c0 26.5 21.5 48 48 48H96l0-96h8c26.2 0 49.4-12.6 64-32H456c69.3 0 135-22.7 179.2-81.6c6.4-8.5 6.4-20.3 0-28.8C591 182.7 525.3 160 456 160H168c-14.6-19.4-37.8-32-64-32l-8 0zM512 243.6v24.9c0 19.6-15.9 35.6-35.6 35.6c-2.5 0-4.4-2-4.4-4.4V212.4c0-2.5 2-4.4 4.4-4.4c19.6 0 35.6 15.9 35.6 35.6z"]};
+    function drawIcon(el) {
+      const name = [...el.classList].map(c => c.slice(3)).find(n => FA_ICONS[n]);
+      if (!name || el.dataset.icon === name) return;
+      const [w, h, d] = FA_ICONS[name];
+      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
+      el.dataset.icon = name;
+    }
+    function setIcon(id, cls) { const el = document.getElementById(id); if (el.className !== cls) { el.className = cls; drawIcon(el); } }
+    document.querySelectorAll('i.fa-solid').forEach(drawIcon);
+
     /* =========================================================================
        GLOBAL CONSTANTS & STATE
        ========================================================================= */
@@ -216,7 +283,7 @@
 
     // Stars background
     const stars = [];
-    for (let i = 0; i < 250; i++) {
+    for (let i = 0; i < (innerWidth < 700 ? 140 : 250); i++) {
       stars.push({
         x: (Math.random() - 0.5) * 3200,
         y: (Math.random() - 0.5) * 3200,
@@ -226,8 +293,10 @@
     }
 
     // Celestial Bodies Positions
+    // Khoảng cách và tỉ lệ được fitScene() chỉnh theo cỡ khung, nên màn hẹp vẫn thấy đủ cả hai thiên thể.
     const EARTH = { x: -380, y: 0, r: 90 };
     const MOON = { x: 380, y: 0, r: 45 };
+    let W = 0, H = 0, DPR = 1, view = {}, goal = {};
 
     /* =========================================================================
        MISSION MODES DEFINITIONS & STEPS
@@ -286,17 +355,47 @@
     /* =========================================================================
        INITIALIZATION & UI LOGIC
        ========================================================================= */
+    let EMBED = false; try { EMBED = window.self !== window.top; } catch (_) { EMBED = true; }
+    document.documentElement.classList.toggle('embedded', EMBED);
+
     function init() {
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
+      new ResizeObserver(fitScene).observe(document.getElementById('side'));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScene);
       setupCanvasInteractions();
       selectMode('lor');
       requestAnimationFrame(gameLoop);
     }
 
+    const compact = matchMedia('(max-width: 1023px), (max-height: 520px)');
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      W = window.innerWidth; H = window.innerHeight;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      fitScene();
+    }
+    // Đặt cảnh vào phần trống giữa các khung điều khiển
+    function fitScene() {
+      const side = document.getElementById('side').getBoundingClientRect();
+      const foot = document.getElementById('bottombar').getBoundingClientRect();
+      const head = document.getElementById('topbar').getBoundingClientRect();
+      const panelHidden = document.getElementById('side-panel-content').classList.contains('hidden');
+      let l = 0, r = W, t, b = foot.top;
+      if (compact.matches) t = b - side.bottom > 130 ? side.bottom : document.getElementById('step-card').getBoundingClientRect().bottom;
+      else { t = head.top; b = H; r = panelHidden ? W : side.left; }
+      const w = Math.max(200, r - l), h = Math.max(110, b - t);
+      const kH = Math.min(1, h / 350);
+      const d = Math.max(200, Math.min(380, (w / kH - 280) / 2));
+      const left = 150, right = 130;                       // chỗ cho quỹ đạo quanh Trái Đất và quanh Mặt Trăng
+      const k = Math.min(kH, w / (2 * d + left + right));
+      goal = { d, k, cx: l + w / 2 + (left - right) / 2 * k, cy: t + h / 2 - (compact.matches ? 4 * k : 0) };
+      if (!view.d) moveView(1);
+    }
+    // Trượt dần tới vị trí mới để cảnh không giật khi khung chữ cao lên hoặc thấp xuống
+    function moveView(f) {
+      for (const p in goal) view[p] = Math.abs(goal[p] - (view[p] || 0)) < 1e-4 || f === 1 ? goal[p] : view[p] + (goal[p] - view[p]) * f;
+      EARTH.x = -view.d; MOON.x = view.d;
     }
 
     function selectMode(modeKey) {
@@ -324,9 +423,14 @@
       const modeData = MISSION_MODES[currentMode];
       const step = modeData.steps[currentStepIndex];
 
-      document.getElementById('step-badge').innerText = `Giai đoạn ${currentStepIndex + 1}/${modeData.steps.length}`;
-      document.getElementById('step-title').innerText = step.title;
-      document.getElementById('step-desc').innerText = step.desc;
+      const key = currentMode + currentStepIndex;
+      if (updateStepUI.key !== key) {                      // chỉ ghi chữ khi đổi giai đoạn, không ghi ở mỗi khung hình
+        updateStepUI.key = key;
+        document.getElementById('step-badge').textContent = (compact.matches ? '' : 'Giai đoạn ') + `${currentStepIndex + 1}/${modeData.steps.length}`;
+        document.getElementById('step-title').textContent = step.title;
+        document.getElementById('step-title-sm').textContent = step.title;
+        document.getElementById('step-desc').textContent = step.desc;
+      }
 
       const totalSteps = modeData.steps.length;
       const progressPercent = ((currentStepIndex + stepProgress) / totalSteps) * 100;
@@ -335,18 +439,27 @@
 
     function togglePlay() {
       isPlaying = !isPlaying;
-      document.getElementById('play-icon').className = isPlaying ? "fa-solid fa-pause text-sm" : "fa-solid fa-play text-sm";
+      setIcon('play-icon', isPlaying ? "fa-solid fa-pause text-sm" : "fa-solid fa-play text-sm");
     }
 
     function setSpeed(spd) {
       simSpeed = spd;
-      ['05', '10', '20'].forEach(s => document.getElementById(`speed-${s}`).classList.remove('active'));
-      document.getElementById(`speed-${spd.toString().replace('.', '')}`).classList.add('active');
+      // toFixed(1): 1 -> "1.0" -> "10"; trước đây 1.0 và 2.0 thành "1", "2" nên nút không sáng và báo lỗi
+      ['05', '10', '20'].forEach(s => document.getElementById(`speed-${s}`).classList.toggle('active', s === spd.toFixed(1).replace('.', '')));
+      document.getElementById('speed-cycle').textContent = spd + 'x';
+    }
+    function cycleSpeed() { setSpeed(simSpeed === 0.5 ? 1 : simSpeed === 1 ? 2 : 0.5); }
+
+    function toggleDetails() {
+      const open = document.getElementById('side').classList.toggle('open');
+      const btn = document.getElementById('details-btn');
+      btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Đóng' : 'Cấu trúc tàu';
+      updateStepUI();
     }
 
     function resetSimulation() {
       currentStepIndex = 0; stepProgress = 0; isPlaying = true;
-      document.getElementById('play-icon').className = "fa-solid fa-pause text-sm";
+      setIcon('play-icon', "fa-solid fa-pause text-sm");
       updateStepUI(); resetCamera();
     }
 
@@ -371,13 +484,14 @@
       const text = document.getElementById('toggle-side-text');
       if (panel.classList.contains('hidden')) {
         panel.classList.remove('hidden');
-        icon.className = "fa-solid fa-compress";
+        setIcon(icon.id, "fa-solid fa-compress");
         text.innerText = "Thu Nhỏ Khay Thông Tin";
       } else {
         panel.classList.add('hidden');
-        icon.className = "fa-solid fa-expand";
+        setIcon(icon.id, "fa-solid fa-expand");
         text.innerText = "Mở Khay Thông Tin";
       }
+      fitScene();
     }
 
     function toggleHeaderCard() {
@@ -385,27 +499,28 @@
       const icon = document.getElementById('toggle-header-icon');
       if (card.classList.contains('hidden')) {
         card.classList.remove('hidden');
-        icon.className = "fa-solid fa-eye-slash text-xs";
+        setIcon(icon.id, "fa-solid fa-eye-slash text-xs");
       } else {
         card.classList.add('hidden');
-        icon.className = "fa-solid fa-eye text-xs";
+        setIcon(icon.id, "fa-solid fa-eye text-xs");
       }
     }
 
     function toggleScreenLock() {
       isScreenLocked = !isScreenLocked;
+      document.documentElement.classList.toggle('screen-locked', isScreenLocked);
       const btn = document.getElementById('btn-lock');
       const icon = document.getElementById('lock-icon');
       const text = document.getElementById('lock-text');
 
       if (isScreenLocked) {
         btn.className = "px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition border border-emerald-500/50 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/20";
-        icon.className = "fa-solid fa-lock";
+        setIcon(icon.id, "fa-solid fa-lock");
         text.innerText = "Màn Hình: Khóa";
         canvas.style.cursor = "not-allowed";
       } else {
         btn.className = "px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition border border-rose-500/40 bg-rose-500/10 text-rose-300";
-        icon.className = "fa-solid fa-lock-open";
+        setIcon(icon.id, "fa-solid fa-lock-open");
         text.innerText = "Màn Hình: Mở";
         canvas.style.cursor = "grab";
       }
@@ -414,34 +529,47 @@
     /* =========================================================================
        CANVAS PAN & ZOOM
        ========================================================================= */
-    let isDragging = false, dragStart = { x: 0, y: 0 };
+    const pointers = new Map(); let pinch = 0, before = [0, 0];
+    const clampZoom = z => Math.max(0.4, Math.min(compact.matches ? 5 : 3.5, z));
     function setupCanvasInteractions() {
-      canvas.addEventListener('mousedown', e => { 
+      canvas.addEventListener('pointerdown', e => {
         if (isScreenLocked) return;
-        isDragging = true; 
-        dragStart = { x: e.clientX - camera.x, y: e.clientY - camera.y }; 
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinch = 0;
+        if (pointers.size === 1) before = [camera.targetX, camera.targetY];
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       });
-      canvas.addEventListener('mousemove', e => { 
-        if (isDragging && !isScreenLocked) { 
-          camera.targetX = e.clientX - dragStart.x; 
-          camera.targetY = e.clientY - dragStart.y; 
-        } 
+      canvas.addEventListener('pointermove', e => {
+        const p = pointers.get(e.pointerId); if (!p || isScreenLocked) return;
+        const n = pointers.size;
+        camera.targetX += (e.clientX - p.x) / n; camera.targetY += (e.clientY - p.y) / n;
+        p.x = e.clientX; p.y = e.clientY;
+        if (n === 2) {
+          const [a, b] = [...pointers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (pinch > 0 && d > 0) camera.targetZoom = clampZoom(camera.targetZoom * d / pinch);
+          pinch = d;
+        }
       });
-      window.addEventListener('mouseup', () => isDragging = false);
+      const release = e => {
+        if (e.type === 'pointercancel' && pointers.size === 1) [camera.targetX, camera.targetY] = before;   // trình duyệt lấy cử chỉ để cuộn trang: trả cảnh về chỗ cũ
+        pointers.delete(e.pointerId); pinch = 0;
+      };
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, release));
       canvas.addEventListener('wheel', e => { 
         if (isScreenLocked) return;
         e.preventDefault(); 
-        camera.targetZoom = Math.max(0.4, Math.min(3.5, camera.targetZoom * (e.deltaY < 0 ? 1.15 : 0.85))); 
+        camera.targetZoom = clampZoom(camera.targetZoom * (e.deltaY < 0 ? 1.15 : 0.85)); 
       }, { passive: false });
     }
 
     /* =========================================================================
        MAIN LOOP & DRAWING
        ========================================================================= */
-    let lastTime = performance.now();
+    let lastTime = performance.now(), onScreen = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(canvas);
     function gameLoop(now) {
-      const dt = (now - lastTime) / 1000;
+      const dt = Math.min(0.1, (now - lastTime) / 1000);   // quay lại tab sau một lúc thì không nhảy cóc giai đoạn
       lastTime = now;
+      if (!onScreen) { requestAnimationFrame(gameLoop); return; }   // khung đã cuộn khỏi màn hình: nghỉ, đỡ tốn pin
       camera.x += (camera.targetX - camera.x) * 0.1;
       camera.y += (camera.targetY - camera.y) * 0.1;
       camera.zoom += (camera.targetZoom - camera.zoom) * 0.1;
@@ -460,10 +588,12 @@
     }
 
     function render() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      moveView(0.18);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
       ctx.save();
-      ctx.translate(canvas.width / 2 + camera.x, canvas.height / 2 + camera.y);
-      ctx.scale(camera.zoom, camera.zoom);
+      ctx.translate(view.cx + camera.x, view.cy + camera.y);
+      ctx.scale(view.k * camera.zoom, view.k * camera.zoom);
 
       drawStars(); drawEarth(); drawMoon();
 
@@ -473,6 +603,19 @@
         case 'lsr': renderLunarSurfaceRendezvous(); break;
         case 'lor': renderLunarOrbitRendezvous(); break;
       }
+      ctx.restore();
+    }
+
+    // Ghi chú trên hình: khi cảnh bị thu nhỏ, chữ vẫn giữ cỡ đọc được và không tràn ra ngoài mép
+    function note(text, x, y, font, align) {
+      const k = view.k * camera.zoom, up = Math.max(1, 1.05 / k);
+      ctx.save(); ctx.font = font.replace(/([\d.]+)px/, (_, n) => (n * up).toFixed(1) + 'px');
+      ctx.textAlign = align || 'center';
+      const m = ctx.getTransform(), half = ctx.measureText(text).width / 2;
+      if (ctx.textAlign === 'left') { x += half; ctx.textAlign = 'center'; }
+      const px = (m.a * x + m.e) / DPR, w = half * m.a / DPR;
+      const tx = Math.max(w + 8, Math.min(W - w - 8, px));
+      ctx.fillText(text, x + (tx - px) * DPR / m.a, y);
       ctx.restore();
     }
 
@@ -494,7 +637,7 @@
       grad.addColorStop(0, "#38bdf8"); grad.addColorStop(0.5, "#1d4ed8"); grad.addColorStop(1, "#0f172a");
       ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, EARTH.r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(34, 197, 94, 0.45)"; ctx.beginPath(); ctx.arc(-20, -30, 28, 0, Math.PI * 1.2); ctx.arc(30, 20, 32, 0, Math.PI * 1.5); ctx.fill();
-      ctx.fillStyle = "#94a3b8"; ctx.font = "11px Orbitron"; ctx.textAlign = "center"; ctx.fillText("TRÁI ĐẤT", 0, EARTH.r + 22);
+      ctx.fillStyle = "#94a3b8"; note("TRÁI ĐẤT", 0, EARTH.r + 10 + 12 * Math.max(1, 1 / (view.k * camera.zoom)), "11px Orbitron");
       ctx.restore();
     }
 
@@ -510,7 +653,7 @@
       [{x:-12,y:-10,r:8}, {x:15,y:-18,r:6}, {x:8,y:12,r:10}, {x:-20,y:15,r:5}].forEach(c => {
         ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
       });
-      ctx.fillStyle = "#94a3b8"; ctx.font = "11px Orbitron"; ctx.textAlign = "center"; ctx.fillText("MẶT TRĂNG", 0, MOON.r + 22);
+      ctx.fillStyle = "#94a3b8"; note("MẶT TRĂNG", 0, MOON.r + 10 + 12 * Math.max(1, 1 / (view.k * camera.zoom)), "11px Orbitron");
       ctx.restore();
     }
 
@@ -768,8 +911,7 @@
           drawNovaRocket(curX, EARTH.y, 0.7, -Math.PI/2, true, separationDist);
           
           if (sepP > 0.05) {
-            ctx.fillStyle = "#ef4444"; ctx.font = "bold 9px Inter"; ctx.textAlign = "center";
-            ctx.fillText("BỎ VỎ TÀU KHỔNG LỒ", curX, EARTH.y - 45);
+            ctx.fillStyle = "#ef4444"; note("BỎ VỎ TÀU KHỔNG LỒ", curX, EARTH.y - 45, "bold 9px Inter");
           }
         }
       }
@@ -805,7 +947,7 @@
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke();
         }
         if (p > 0.95) {
-          ctx.fillStyle = "#10b981"; ctx.font = "bold 9px Inter"; ctx.fillText("ĐÃ GHÉP NỐI!", tx + 30, ty);
+          ctx.fillStyle = "#10b981"; note("ĐÃ GHÉP NỐI!", tx + 30, ty, "bold 9px Inter", "left");
         }
       } else if (currentStepIndex === 2) {
         const curX = EARTH.x + orbitR + p * (MOON.x - MOON.r - 20 - (EARTH.x + orbitR));
@@ -876,8 +1018,7 @@
           drawEORTanker(shellX, shellY, 0.9, -Math.PI / 2);
 
           if (sepP > 0.05) {
-            ctx.fillStyle = "#ef4444"; ctx.font = "bold 9px Inter"; ctx.textAlign = "center";
-            ctx.fillText("TÁCH VỎ TANKER", curX, EARTH.y - 45);
+            ctx.fillStyle = "#ef4444"; note("TÁCH VỎ TANKER", curX, EARTH.y - 45, "bold 9px Inter");
           }
         }
       }
@@ -914,8 +1055,7 @@
           ctx.fillStyle = "#facc15"; ctx.beginPath();
           ctx.arc(cargoX, (cargoY + 10) + partP * (crewY - 10 - (cargoY + 10)), 3, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 10px Inter"; ctx.textAlign = "center";
-        ctx.fillText("NẠP NHIÊN LIỆU...", MOON.x - MOON.r - 45, MOON.y);
+        ctx.fillStyle = "#38bdf8"; note("NẠP NHIÊN LIỆU...", MOON.x - MOON.r - 45, MOON.y, "bold 10px Inter");
       } else if (currentStepIndex === 3) {
         drawCargo(cargoX, cargoY, 0.9, Math.PI / 2, true);
         const targetX = MOON.x - MOON.r - 120;
@@ -983,8 +1123,7 @@
         drawLM(lmX, lmY, 0.85, lmRot, true);
 
         if (p > 0.85) {
-          ctx.fillStyle = "#38bdf8"; ctx.font = "bold 9px Inter"; ctx.textAlign = "center";
-          ctx.fillText("ĐÃ GHÉP NỐI THÀNH CÔNG!", MOON.x, MOON.y - lunarOrbitR - 20);
+          ctx.fillStyle = "#38bdf8"; note("ĐÃ GHÉP NỐI THÀNH CÔNG!", MOON.x, MOON.y - lunarOrbitR - 20, "bold 9px Inter");
         }
       } else if (currentStepIndex === 3) {
         ctx.beginPath(); ctx.arc(MOON.x, MOON.y, lunarOrbitR, 0, Math.PI * 2); ctx.stroke();
@@ -1003,8 +1142,7 @@
           drawAscentStage(18, 0, 0.85, -Math.PI / 2, false);
           ctx.restore();
 
-          ctx.fillStyle = "#38bdf8"; ctx.font = "bold 9px Inter"; ctx.textAlign = "center";
-          ctx.fillText("CSM + LM ĐANG KẾT NỐI", orbitStartX, orbitStartY - lunarOrbitR - 20);
+          ctx.fillStyle = "#38bdf8"; note("CSM + LM ĐANG KẾT NỐI", orbitStartX, orbitStartY - lunarOrbitR - 20, "bold 9px Inter");
         } else if (p < sepEnd) {
           const sepP = (p - sepStart) / (sepEnd - sepStart);
           const csmX = orbitStartX - sepP * 32;
@@ -1020,8 +1158,7 @@
           ctx.beginPath(); ctx.moveTo(csmX + 8, csmY); ctx.lineTo(lmX - 8, lmY); ctx.stroke();
           ctx.setLineDash([4, 4]);
 
-          ctx.fillStyle = "#ef4444"; ctx.font = "bold 10px Inter"; ctx.textAlign = "center";
-          ctx.fillText("TÁCH LM Ở QUỸ ĐẠO MẶT TRĂNG", MOON.x, MOON.y - lunarOrbitR - 20);
+          ctx.fillStyle = "#ef4444"; note("TÁCH LM Ở QUỸ ĐẠO MẶT TRĂNG", MOON.x, MOON.y - lunarOrbitR - 20, "bold 10px Inter");
         } else {
           const postSepP = (p - sepEnd) / (1 - sepEnd);
           const lmX = orbitStartX + 80;
@@ -1047,14 +1184,13 @@
         if (p > 0.3) {
           ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 1.5; ctx.beginPath();
           ctx.arc(curX - 15, EARTH.y, 10, -Math.PI / 2, Math.PI / 2); ctx.stroke();
-          ctx.fillStyle = "#ef4444"; ctx.font = "bold 9px Inter"; ctx.textAlign = "center";
-          ctx.fillText("CSM TRIỂN KHAI DÙ", curX, EARTH.y - 25);
+          ctx.fillStyle = "#ef4444"; note("CSM TRIỂN KHAI DÙ", curX, EARTH.y - 25, "bold 9px Inter");
         }
       }
       ctx.restore();
     }
 
-    window.onload = init;
+    init();
   </script>
 </body>
 </html>
