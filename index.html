@@ -57,7 +57,7 @@
     #spaceCanvas { touch-action: none; }
     .embedded #spaceCanvas { touch-action: pan-y; }   /* nhúng trong Notion: vuốt dọc vẫn cuộn được trang */
     /* Notion trên điện thoại đặt nút ••• ở góc phải trên của khung nhúng: chừa chỗ cho nó */
-    @media (pointer: coarse) { .embedded #topbar { padding-right: 44px !important; } }
+    @media (pointer:coarse),(max-width:600px){ .embedded #topbar { padding-right: 44px !important; } }
     .screen-locked #spaceCanvas { touch-action: auto; }
     .sm-only { display: none !important; }
 
