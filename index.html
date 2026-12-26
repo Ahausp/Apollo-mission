@@ -416,10 +416,10 @@
       eor: {
         title: "Earth Orbit Rendezvous (Ghép nối trên quỹ đạo Trái Đất)",
         hardwareName: "Đầu, thân và đuôi",
-        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia thành nhiều phần, phóng bằng tên lửa nhỏ hơn rồi ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn ba phần: đầu tàu chở người, thân chứa nhiên liệu, đuôi có động cơ.",
+        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia thành nhiều phần, phóng bằng tên lửa nhỏ hơn rồi ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn ba phần: đầu tàu chở người, thân chứa nhiên liệu, đuôi có động cơ. Theo tài liệu NASA năm 1962, phần không người lên trước, phần chở người lên sau cùng.",
         steps: [
-          { title: "1. Phóng đầu và thân lên trước", desc: "Hai tên lửa nhỏ đưa đầu tàu và thân tàu lên quỹ đạo Trái Đất.", duration: 800 },
-          { title: "2. Đuôi tàu bay tới, chạm là ghép", desc: "Đuôi có động cơ nên bay tới ghép vào thân, rồi cả hai ghép vào đầu.", duration: 1400 },
+          { title: "1. Phóng thân và đuôi lên trước", desc: "Hai phần không người lên trước. Đuôi có động cơ bay tới, chạm thân là ghép.", duration: 1000 },
+          { title: "2. Đầu tàu chở người lên sau cùng", desc: "Thân và đuôi tiến tới, chạm lưng đầu tàu là khóa liền.", duration: 1200 },
           { title: "3. Đủ tàu, lên đường", desc: "Đầu, thân, đuôi đã thành một con tàu hoàn chỉnh, rời Trái Đất.", duration: 1000 },
           { title: "4. Hạ cánh rồi cất cánh", desc: "Cả con tàu dựng đứng, đáp xuống, rồi rời Mặt Trăng.", duration: 1200 },
           { title: "5. Trở về Trái Đất", desc: "Gần tới nơi, tàu bỏ lại đuôi rồi tới thân, chỉ đầu tàu về nhà.", duration: 900 }
@@ -1117,15 +1117,24 @@
       }
     }
 
-    /* EOR: đầu và thân bay sẵn trên cùng một quỹ đạo. Đuôi có động cơ bay tới từ phía sau:
-       mũi phần sau chạm đuôi phần trước là khóa lại ngay, từ đó cả cụm bay chung. */
+    /* EOR: phần không người (thân, đuôi) lên trước, đầu tàu chở người lên sau cùng.
+       Mọi phần bay trên cùng một quỹ đạo. Đuôi có động cơ nên là bên tiến tới: mũi phần sau
+       chạm đuôi phần trước là khóa lại ngay, từ đó cả cụm bay chung.
+       t là số giây tính từ đầu giai đoạn 1, chạy liền qua hai giai đoạn đầu. */
     const EOR = (() => {
-      const PI = Math.PI, K = 0.9, THAN = 31 * K, DUOI = 64 * K, R = 135, e = 0.3;             // THAN, DUOI: khoảng cách từ đầu tàu tới tâm thân và tâm đuôi
-      const T0 = -0.1 * PI, T1 = 1.5 * PI, CHO = { dau: 1.1 * PI, than: 0.68 * PI }, TROI = 0.12 * PI;   // CHO: góc lúc đầu và thân vào quỹ đạo; TROI: đoạn chúng tự trôi thêm
-      const goc = p => T0 + (T1 - T0) * (p < e ? p * p / (2 * e) : p - e / 2) / (1 - e / 2);    // góc của "đầu tàu" nếu tính theo đuôi đang bay tới
-      const cho = (k, p) => CHO[k] + TROI * p;
-      const cham = (k, d) => { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - d / R < cho(k, m) ? a = m : b = m; } return a; };
-      return { K, THAN, DUOI, R, CHO, goc, cho, c1: cham("than", THAN), c2: cham("dau", 0) };   // c1: đuôi chạm thân; c2: thân chạm đầu
+      const PI = Math.PI, K = 0.9, THAN = 31 * K, DUOI = 64 * K, R = 135;                      // THAN, DUOI: khoảng cách từ đầu tàu tới tâm thân và tâm đuôi
+      const [G1, G2] = MISSION_MODES.eor.steps.map(b => b.duration / 100), HET = G1 + G2;
+      const MOC = [[2.2, 0], [6.2, 0.25], [HET - 5, 0.25], [HET, 0.39]];                       // [giây, tốc độ góc] của đuôi, ở giữa hai mốc thì đổi đều
+      const quet = t => MOC.reduce((s, [b, w1], i) => {
+        if (!i) return s; const [a, w0] = MOC[i - 1], u = Math.max(0, Math.min(b, t) - a);
+        return s + w0 * u + (w1 - w0) * u * u / (2 * (b - a));
+      }, 0);
+      const T0 = 1.5 * PI - quet(HET), goc = t => T0 + quet(t);                                // góc chỗ của đầu tàu, tính theo đuôi đang bay
+      const PHONG = { than: [0, 4.6], duoi: [2.2, 7.6], dau: [G1 + 0.4, G1 + 5.4] };           // lúc rời mặt đất và lúc đã nằm dọc quỹ đạo
+      const CHO = { than: 0.22 * PI, dau: 0.95 * PI }, troi = u => 0.03 * (u <= 0 ? 0 : u < 1 ? u * u / 2 : u - 0.5);
+      const cho = (k, t) => CHO[k] + troi(t - PHONG[k][1] + 1);                                // góc lúc còn nằm chờ, trôi rất chậm
+      const cham = (k, d) => { let a = 0, b = HET; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - d / R < cho(k, m) ? a = m : b = m; } return a; };
+      return { K, THAN, DUOI, R, G1, PHONG, goc, cho, c1: cham("than", THAN), c2: cham("dau", 0) };   // c1: đuôi chạm thân; c2: thân chạm đầu
     })();
     let duongDi = {};
     // Vị trí trên đường bay theo quãng đường s: s < 0 còn trên quỹ đạo Trái Đất, s > 0 đã rời quỹ đạo
@@ -1148,27 +1157,26 @@
       const lui = (q, d) => ({ x: q.x - Math.sin(q.a) * d, y: q.y + Math.cos(q.a) * d });       // điểm nằm sau mũi tàu một đoạn d
       // Vẽ thân sau cùng để nó phủ lên hai khớp nối
       const ca = (dau, than, duoi, dot) => { if (dau) drawCSM(dau.x, dau.y, K, dau.a, dot === "dau"); if (duoi) drawDuoi(duoi.x, duoi.y, K, duoi.a, dot === "duoi"); if (than) drawThan(than.x, than.y, K, than.a); };
-      if (currentStepIndex < 2) vongTron(EARTH, R, "rgba(245,158,11,.4)");
-      if (currentStepIndex === 0) {
-        [["dau", 0], ["than", 0.34]].forEach(([k, tre]) => {
-          const t = pha(p, tre, tre + 0.66), a = EOR.CHO[k], q = quanh(a, tu(EARTH.r + (k === "dau" ? 15 : 20), R, muot(t / 0.8))), g = a + NGANG + NGANG * muot(pha(t, 0.1, 1));
-          if (k === "dau") drawCSM(q.x, q.y, K, g, t > 0 && t < 0.5);
-          else { if (t > 0 && t < 0.5) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(g); ctx.scale(K, K); drawEngineFlame(21, 0.95); ctx.restore(); } drawThan(q.x, q.y, K, g); }
-        });
-      } else if (currentStepIndex === 1) {
-        const a = EOR.goc(p), giay = MISSION_MODES.eor.steps[1].duration / 100, tren = (g, rr = R) => Object.assign(quanh(g, rr), { a: g + Math.PI });
-        const gDau = p < EOR.c2 ? EOR.cho("dau", p) : a, gThan = p < EOR.c1 ? EOR.cho("than", p) : a - THAN / R, duoi = tren(a - DUOI / R, tu(EARTH.r + 17, R, muot(p / 0.28)));
-        duoi.a -= NGANG * (1 - muot(p / (EOR.c1 * 0.97)));
-        ghiVet('duoi', duoi.x, duoi.y);
-        ca(tren(gDau), tren(gThan), duoi, p < 0.26 && "duoi");
+      if (currentStepIndex < 2) {
+        const t = currentStepIndex ? EOR.G1 + p * MISSION_MODES.eor.steps[1].duration / 100 : p * EOR.G1, a = EOR.goc(t);
+        vongTron(EARTH, R, "rgba(245,158,11,.4)");
+        // Một phần tàu ở góc g: lúc phóng thì đứng thẳng rời mặt đất, rồi nghiêng dần cho nằm dọc quỹ đạo
+        const phan = (k, g, day) => {
+          const [b0, b1] = EOR.PHONG[k], u = pha(t, b0, b1);
+          return Object.assign(quanh(g, tu(EARTH.r + day, R, muot(u / 0.8))), { a: g + NGANG + NGANG * muot(pha(u, 0.08, 1)), lua: u > 0 && u < 0.5 });
+        };
+        const dau = phan("dau", t < EOR.c2 ? EOR.cho("dau", t) : a, 15), than = phan("than", t < EOR.c1 ? EOR.cho("than", t) : a - THAN / R, 20), duoi = phan("duoi", a - DUOI / R, 17);
+        if (than.lua) { ctx.save(); ctx.translate(than.x, than.y); ctx.rotate(than.a); ctx.scale(K, K); drawEngineFlame(21, 0.95); ctx.restore(); }
+        if (t > EOR.PHONG.duoi[0]) ghiVet('duoi', duoi.x, duoi.y);
+        ca(dau, than, duoi, dau.lua ? "dau" : duoi.lua && "duoi");
         // Chớp nhẹ ở chỗ vừa chạm nhau
         for (const [c, d] of [[EOR.c1, 52 * K], [EOR.c2, 11 * K]]) {
-          const t = (p - c) * giay / 0.8; if (t < 0 || t > 1) continue;
-          const m = quanh(a - d / R, R); ctx.save(); ctx.globalAlpha = 1 - t; ctx.strokeStyle = "#ffcf70"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(m.x, m.y, 10 + 18 * t, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+          const u = (t - c) / 0.8; if (u < 0 || u > 1) continue;
+          const m = quanh(a - d / R, R); ctx.save(); ctx.globalAlpha = 1 - u; ctx.strokeStyle = "#ffcf70"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(m.x, m.y, 10 + 18 * u, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
-        if (p >= EOR.c1) {                                                                       // bên phải quỹ đạo, khỏi chạm bảng thông tin phía trên
+        if (t >= EOR.c1) {                                                                       // bên phải quỹ đạo, khỏi chạm bảng thông tin phía trên
           ctx.fillStyle = "#ffcf70";
-          note(p < EOR.c2 ? "Đuôi đã ghép vào thân" : "Đủ đầu, thân, đuôi", EARTH.x + R * 0.72, EARTH.y - R * 0.88, "600 11px Be Vietnam Pro", "left");
+          note(t < EOR.c2 ? "Đuôi đã ghép vào thân" : "Đủ đầu, thân, đuôi", EARTH.x + R * 0.72, EARTH.y - R * 0.88, "600 11px Be Vietnam Pro", "left");
         }
       } else if (currentStepIndex === 2) {
         const dich = { x: x - 66, y: y - CAO }, L = tren_duong(null, dich), m0 = Math.min(1.5, 530 / L);
