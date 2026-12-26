@@ -1191,7 +1191,7 @@
         return s + w0 * u + (w1 - w0) * u * u / (2 * (b - a));
       }, 0);
       const T0 = 1.5 * PI - quet(HET), goc = t => T0 + quet(t);                                // góc chỗ của đầu tàu, tính theo đuôi đang bay
-      const PHONG = { than: [0.2, 4.8], duoi: [2.2, 7.6], dau: [G1 + 0.9, G1 + 5.9] };         // lúc rời mặt đất và lúc đã nằm dọc quỹ đạo
+      const PHONG = { than: [0.2, 4.8], duoi: [1.4, 7], dau: [G1 + 0.9, G1 + 5.9] };         // lúc rời mặt đất và lúc đã nằm dọc quỹ đạo
       const DAY = { than: [21, 9], duoi: [12, 9], dau: [10, 7] };                              // chỗ nối với tên lửa đẩy: [đáy, nửa bề ngang]
       const nha = k => PHONG[k][0] + 0.5 * (PHONG[k][1] - PHONG[k][0]);                        // lúc nhả tên lửa đẩy
       const CHO = { than: 0.24 * PI, dau: 0.96 * PI }, troi = u => 0.03 * (u <= 0 ? 0 : u < 1 ? u * u / 2 : u - 0.5);
@@ -1199,11 +1199,23 @@
       const cham = (k, d) => { let a = 0, b = HET; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - d / R < cho(k, m) ? a = m : b = m; } return a; };
       const c1 = cham("than", THAN), c2 = cham("dau", 0);                                      // c1: đuôi chạm thân; c2: thân chạm đầu
       const tren = (a, r = R) => ({ x: EARTH.x + Math.cos(a) * r, y: EARTH.y + Math.sin(a) * r });
-      // Tư thế một phần tàu ở giây t: đứng thẳng rời mặt đất, rồi nghiêng dần cho nằm dọc quỹ đạo
-      const phan = (k, t) => {
+      const lui = (q, d) => ({ x: q.x - Math.sin(q.a) * d, y: q.y + Math.cos(q.a) * d, a: q.a });          // điểm nằm thẳng sau q một đoạn d, cùng hướng mũi
+      // Một phần tàu bay riêng ở giây t: đứng thẳng rời mặt đất, rồi nghiêng dần cho nằm dọc quỹ đạo
+      const rieng = (k, t) => {
         const g = k === "duoi" ? goc(t) - DUOI / R : k === "than" ? (t < c1 ? cho(k, t) : goc(t) - THAN / R) : t < c2 ? cho(k, t) : goc(t);
         const [b0, b1] = PHONG[k], u = pha(t, b0, b1);
         return Object.assign(tren(g, tu(EARTH.r + 1 + (DAY[k][0] + DAI_DAY) * K, R, muot(u / 0.8))), { a: g + NGANG + NGANG * muot(pha(u, 0.08, 1)) });
+      };
+      // Phần sau (q) áp dần vào đúng trục của phần trước (truoc) khi còn cách ho; tới lúc chạm thì đã thẳng hàng
+      const apTruc = (q, truoc, d, ho) => { const w = 1 - muot(ho / 85), m = lui(truoc, d + ho); return { x: tu(q.x, m.x, w), y: tu(q.y, m.y, w), a: tu(q.a, m.a, w) }; };
+      // Tư thế thật: đã ghép thì cả cụm là một khối thẳng, không uốn theo quỹ đạo
+      const phan = (k, t) => {
+        const dau = rieng("dau", t); if (k === "dau") return dau;
+        if (t >= c2) return lui(dau, k === "than" ? THAN : DUOI);
+        const than = t < c1 ? rieng("than", t) : apTruc(rieng("than", t), dau, THAN, (cho("dau", t) - goc(t)) * R); if (k === "than") return than;
+        if (t >= c1) return lui(than, DUOI - THAN);
+        const duoi = apTruc(rieng("duoi", t), than, DUOI - THAN, (cho("than", t) - goc(t)) * R + THAN);
+        duoi.a = tu(T0 - DUOI / R + NGANG, than.a, muot(pha(t, PHONG.duoi[0] + 0.2, c1))); return duoi;       // đuôi xoay một mạch từ lúc rời mặt đất tới lúc thẳng hàng với thân
       };
       // Khớp nối mà máy quay nhìn vào; lúc chạm nhau tốc độ đổi đột ngột nên cho máy quay đổi theo từ từ
       const khop = (k, t) => {
@@ -1275,7 +1287,7 @@
       } else if (currentStepIndex === 2) {
         const dich = { x: x - 66, y: y - CAO }, L = tren_duong(null, dich), m0 = Math.min(1.5, 530 / L);
         const s = L * ((p * p * p - 2 * p * p + p) * m0 + 3 * p * p - 2 * p * p * p);
-        ca(tren_duong(s, dich), tren_duong(s - THAN, dich), tren_duong(s - DUOI, dich), p < 0.35 && "duoi");
+        const q = tren_duong(s, dich); ca(q, Object.assign(lui(q, THAN), { a: q.a }), Object.assign(lui(q, DUOI), { a: q.a }), p < 0.35 && "duoi");      // cả tàu là một khối thẳng
       } else {
         const nguyen = (q, dot, con = 2) => { const t = Object.assign(lui(q, THAN), { a: q.a }), d = Object.assign(lui(q, DUOI), { a: q.a }); ca(q, con > 0 && t, con > 1 && d, dot && (con > 1 ? "duoi" : "dau")); };
         if (currentStepIndex === 3) {
