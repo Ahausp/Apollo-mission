@@ -61,7 +61,7 @@
     .screen-locked #spaceCanvas { touch-action: auto; }
     .sm-only { display: none !important; }
 
-    @media (max-width: 1023px), (max-height: 520px) {
+    @media (max-width: 1259px), (max-height: 520px) {
       .sm-only { display: flex !important; }
       .lg-only { display: none !important; }
       #topbar { padding: 8px; flex-direction: column; align-items: stretch; gap: 6px; }
@@ -151,8 +151,8 @@
     .his li.on { color: var(--moon); }
     .his time { font-weight: 600; font-size: 12px; }
 
-    @media (min-width: 1024px) and (min-height: 521px) { #bottombar { padding-right: 22rem; } #tab-body { max-height: calc(100dvh - 460px); } }
-    @media (min-width: 1024px) and (max-width: 1180px) { #toolbar { padding-left: 14px; padding-right: 14px; } #toolbar .me-1 { display: none; } }
+    @media (min-width: 1260px) and (min-height: 521px) { #bottombar { padding-right: 22rem; } #tab-body { max-height: calc(100dvh - 460px); } }
+    @media (min-width: 1260px) and (max-width: 1300px) { #toolbar { padding-left: 14px; padding-right: 14px; } #toolbar .me-1 { display: none; } }
 
     /* Bảng so sánh */
     .cmp { position: fixed; inset: 0; z-index: 40; background: #0c1430; display: flex; flex-direction: column; }
@@ -172,7 +172,7 @@
     .cmp thead small { display: block; font: 600 12.5px/1.4 'Be Vietnam Pro', sans-serif; color: var(--c); margin-top: 3px; }
     .cmp tr.sec th { position: static; width: auto; font: 400 19px/1.2 var(--serif); color: var(--moon); padding-top: 24px; }
     .cmp .why { max-width: 74ch; margin: 18px auto 0; color: var(--dim); font-size: 13px; line-height: 1.6; }
-    @media (max-width: 1023px), (max-height: 520px) {
+    @media (max-width: 1259px), (max-height: 520px) {
       #mode-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
       #header-card h1 { font-size: 18px; }
       #header-card > div { flex-wrap: wrap; justify-content: space-between; gap: 0 14px; }
@@ -569,7 +569,7 @@
       requestAnimationFrame(gameLoop);
     }
 
-    const compact = matchMedia('(max-width: 1023px), (max-height: 520px)');
+    const compact = matchMedia('(max-width: 1259px), (max-height: 520px)');
     function resizeCanvas() {
       W = window.innerWidth; H = window.innerHeight;
       DPR = Math.min(2, window.devicePixelRatio || 1);
