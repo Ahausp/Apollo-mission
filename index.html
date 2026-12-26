@@ -415,14 +415,14 @@
       },
       eor: {
         title: "Earth Orbit Rendezvous (Ghép nối trên quỹ đạo Trái Đất)",
-        hardwareName: "Đầu tàu và ba mảnh thân",
-        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia ra nhiều tên lửa nhỏ và ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn một đầu tàu chở người và ba mảnh: 1 và 2 là thân, 3 là đuôi có động cơ.",
+        hardwareName: "Đầu, thân và đuôi",
+        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia thành nhiều phần, phóng bằng tên lửa nhỏ hơn rồi ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn ba phần: đầu tàu chở người, thân chứa nhiên liệu, đuôi có động cơ.",
         steps: [
-          { title: "1. Phóng ba mảnh thân lên trước", desc: "Mỗi tên lửa nhỏ đưa một mảnh lên quỹ đạo Trái Đất rồi chờ ở đó.", duration: 900 },
-          { title: "2. Đầu tàu lên sau, gom từng mảnh", desc: "Đầu tàu bay một vòng, nối lần lượt mảnh 1, 2, 3 vào sau mình.", duration: 1500 },
-          { title: "3. Đủ tàu, lên đường", desc: "Ba mảnh và đầu tàu đã thành một con tàu hoàn chỉnh, rời Trái Đất.", duration: 1000 },
+          { title: "1. Phóng đầu và thân lên trước", desc: "Hai tên lửa nhỏ đưa đầu tàu và thân tàu lên quỹ đạo Trái Đất.", duration: 800 },
+          { title: "2. Đuôi tàu bay tới, chạm là ghép", desc: "Đuôi có động cơ nên bay tới ghép vào thân, rồi cả hai ghép vào đầu.", duration: 1400 },
+          { title: "3. Đủ tàu, lên đường", desc: "Đầu, thân, đuôi đã thành một con tàu hoàn chỉnh, rời Trái Đất.", duration: 1000 },
           { title: "4. Hạ cánh rồi cất cánh", desc: "Cả con tàu dựng đứng, đáp xuống, rồi rời Mặt Trăng.", duration: 1200 },
-          { title: "5. Trở về Trái Đất", desc: "Gần tới nơi, tàu bỏ lại lần lượt từng mảnh, chỉ đầu tàu về nhà.", duration: 900 }
+          { title: "5. Trở về Trái Đất", desc: "Gần tới nơi, tàu bỏ lại đuôi rồi tới thân, chỉ đầu tàu về nhà.", duration: 900 }
         ]
       },
       lsr: {
@@ -772,7 +772,7 @@
        ========================================================================= */
     /* Vệt bay: ghi lại đường mỗi con tàu đã đi, theo tọa độ của cảnh */
     let vet = {}, goc0 = null;
-    const MAU_VET = { nova: '#ff9a8f', csm: '#8fd3f4', saturn: '#e8edf5', lm: '#e6c45a', cargo: '#5fd3a5' };
+    const MAU_VET = { duoi: '#f3b562', nova: '#ff9a8f', csm: '#8fd3f4', saturn: '#e8edf5', lm: '#e6c45a', cargo: '#5fd3a5' };
     function ghiVet(id, x, y) {
       if (!goc0) return; const m = ctx.getTransform(), wx = (m.a * x + m.c * y + m.e - goc0.e) / goc0.a, wy = (m.b * x + m.d * y + m.f - goc0.f) / goc0.d;
       const a = vet[id] = vet[id] || [], c = a[a.length - 1];
@@ -977,23 +977,25 @@
       ctx.restore();
     }
 
-    // Ba mảnh thân của tàu EOR. Gốc tọa độ ở giữa mảnh, mũi hướng lên.
-    // n = 1: thân trước, thuôn theo đầu tàu; 2: thân giữa; 3: đuôi có cánh và động cơ
-    const NUA = [0, 10, 12, 10];                                // nửa chiều dài mỗi mảnh
-    function drawManh(n, x, y, scale = 1, angle = 0, thrust = false) {
-      const h = NUA[n], v = n === 1 ? 7 : 9;                    // nửa bề ngang ở đầu trước
+    // Thân và đuôi của tàu EOR (đầu tàu là drawCSM). Gốc tọa độ ở giữa mỗi phần, mũi hướng lên.
+    function drawThan(x, y, scale = 1, angle = 0) {
       ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(scale, scale);
-      if (thrust) drawEngineFlame(n === 3 ? h + 7 : h, 0.95);
-      ctx.fillStyle = "#334155"; ctx.fillRect(-5, -h - 3, 10, 5);                              // khớp nối cắm vào mảnh phía trước
-      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1;
-      if (n === 3) {
-        ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.moveTo(-5, h); ctx.lineTo(-8, h + 7); ctx.lineTo(8, h + 7); ctx.lineTo(5, h); ctx.fill();
-        ctx.fillStyle = "#f59e0b"; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(9 * d, 0); ctx.lineTo(15 * d, h + 3); ctx.lineTo(9 * d, h); ctx.closePath(); ctx.fill(); }
-      }
       const kim = ctx.createLinearGradient(-9, 0, 9, 0); kim.addColorStop(0, "#a9b6c8"); kim.addColorStop(0.45, "#f8fafc"); kim.addColorStop(1, "#94a3b8");
-      ctx.fillStyle = kim; ctx.beginPath(); ctx.moveTo(-v, -h); ctx.lineTo(v, -h); ctx.lineTo(9, h); ctx.lineTo(-9, h); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(-9, h - 4, 18, 3);
-      ctx.fillStyle = "#1e293b"; ctx.font = "700 9px Be Vietnam Pro"; ctx.textAlign = "center"; ctx.fillText(n, 0, 1);
+      ctx.beginPath(); ctx.moveTo(-7, -21); ctx.lineTo(7, -21); ctx.lineTo(9, -13); ctx.lineTo(9, 21); ctx.lineTo(-9, 21); ctx.lineTo(-9, -13); ctx.closePath();
+      ctx.fillStyle = kim; ctx.fill(); ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(-9, -13, 18, 3);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-9, 1, 18, 5); ctx.fillRect(-9, 15, 18, 3);
+      ctx.restore();
+    }
+    function drawDuoi(x, y, scale = 1, angle = 0, thrust = false) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(scale, scale);
+      if (thrust) drawEngineFlame(18, 1);
+      ctx.fillStyle = "#334155"; ctx.fillRect(-5, -15, 10, 5);                                 // khớp nối cắm vào thân
+      ctx.beginPath(); ctx.moveTo(-5, 11); ctx.lineTo(-8, 18); ctx.lineTo(8, 18); ctx.lineTo(5, 11); ctx.fill();
+      ctx.fillStyle = "#f59e0b"; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(9 * d, -3); ctx.lineTo(16 * d, 15); ctx.lineTo(9 * d, 12); ctx.closePath(); ctx.fill(); }
+      const kim = ctx.createLinearGradient(-9, 0, 9, 0); kim.addColorStop(0, "#a9b6c8"); kim.addColorStop(0.45, "#f8fafc"); kim.addColorStop(1, "#94a3b8");
+      ctx.fillStyle = kim; ctx.fillRect(-9, -12, 18, 24); ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1; ctx.strokeRect(-9, -12, 18, 24);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-9, -5, 18, 4);
       ctx.restore();
     }
 
@@ -1115,13 +1117,15 @@
       }
     }
 
-    /* EOR theo kiểu rắn săn mồi: đầu tàu đi trước, mỗi mảnh gom được sẽ nối vào đuôi và đi đúng theo vệt của đầu tàu */
+    /* EOR: đầu và thân bay sẵn trên cùng một quỹ đạo. Đuôi có động cơ bay tới từ phía sau:
+       mũi phần sau chạm đuôi phần trước là khóa lại ngay, từ đó cả cụm bay chung. */
     const EOR = (() => {
-      const PI = Math.PI, K = 0.9, XA = [0, 20 * K, 42 * K, 64 * K], CHO = [0, 0.22 * PI, 0.67 * PI, 0.98 * PI];   // XA: khoảng cách từ đầu tàu tới từng mảnh; CHO: góc mỗi mảnh nằm chờ
-      const T0 = -0.1 * PI, T1 = 1.5 * PI, R = 135, TRONG = 112, e = 0.3;
-      const goc = p => T0 + (T1 - T0) * (p < e ? p * p / (2 * e) : p - e / 2) / (1 - e / 2);                       // góc của đầu tàu trên quỹ đạo
-      const gap = CHO.map((c, n) => { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - XA[n] / R < c ? a = m : b = m; } return a; });   // lúc đuôi tàu đi ngang mảnh n
-      return { K, XA, CHO, R, TRONG, goc, gap };
+      const PI = Math.PI, K = 0.9, THAN = 31 * K, DUOI = 64 * K, R = 135, e = 0.3;             // THAN, DUOI: khoảng cách từ đầu tàu tới tâm thân và tâm đuôi
+      const T0 = -0.1 * PI, T1 = 1.5 * PI, CHO = { dau: 1.1 * PI, than: 0.68 * PI }, TROI = 0.12 * PI;   // CHO: góc lúc đầu và thân vào quỹ đạo; TROI: đoạn chúng tự trôi thêm
+      const goc = p => T0 + (T1 - T0) * (p < e ? p * p / (2 * e) : p - e / 2) / (1 - e / 2);    // góc của "đầu tàu" nếu tính theo đuôi đang bay tới
+      const cho = (k, p) => CHO[k] + TROI * p;
+      const cham = (k, d) => { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - d / R < cho(k, m) ? a = m : b = m; } return a; };
+      return { K, THAN, DUOI, R, CHO, goc, cho, c1: cham("than", THAN), c2: cham("dau", 0) };   // c1: đuôi chạm thân; c2: thân chạm đầu
     })();
     let duongDi = {};
     // Vị trí trên đường bay theo quãng đường s: s < 0 còn trên quỹ đạo Trái Đất, s > 0 đã rời quỹ đạo
@@ -1139,44 +1143,53 @@
     }
 
     function renderEarthOrbitRendezvous() {
-      const p = stepProgress, { K, XA, CHO, R, TRONG } = EOR, x = MOON.x, y = MOON.y, CAO = 156, DAT = MOON.r + 74, cuoi = { x: x - 16, y: y - 150 };
-      const quanh = (a, rr) => ({ x: EARTH.x + Math.cos(a) * rr, y: EARTH.y + Math.sin(a) * rr }), PI = Math.PI;
-      const lui = (q, d) => ({ x: q.x - Math.sin(q.a) * d, y: q.y + Math.cos(q.a) * d });                            // điểm nằm sau mũi tàu một đoạn d
-      const nguyen = (q, dot, con = 3) => { drawCSM(q.x, q.y, K, q.a, dot && !con); for (let n = 1; n <= con; n++) { const m = lui(q, XA[n]); drawManh(n, m.x, m.y, K, q.a, dot && n === con); } };
+      const p = stepProgress, { K, THAN, DUOI, R } = EOR, x = MOON.x, y = MOON.y, CAO = 156, DAT = MOON.r + 75, cuoi = { x: x - 16, y: y - 150 };
+      const quanh = (a, rr) => ({ x: EARTH.x + Math.cos(a) * rr, y: EARTH.y + Math.sin(a) * rr });
+      const lui = (q, d) => ({ x: q.x - Math.sin(q.a) * d, y: q.y + Math.cos(q.a) * d });       // điểm nằm sau mũi tàu một đoạn d
+      // Vẽ thân sau cùng để nó phủ lên hai khớp nối
+      const ca = (dau, than, duoi, dot) => { if (dau) drawCSM(dau.x, dau.y, K, dau.a, dot === "dau"); if (duoi) drawDuoi(duoi.x, duoi.y, K, duoi.a, dot === "duoi"); if (than) drawThan(than.x, than.y, K, than.a); };
       if (currentStepIndex < 2) vongTron(EARTH, R, "rgba(245,158,11,.4)");
       if (currentStepIndex === 0) {
-        for (let n = 1; n <= 3; n++) {
-          const t = pha(p, (n - 1) * 0.22, (n - 1) * 0.22 + 0.56), q = quanh(CHO[n], tu(EARTH.r + (n === 3 ? 16 : 10), TRONG, muot(t / 0.75)));
-          drawManh(n, q.x, q.y, K, CHO[n] + NGANG + NGANG * muot(pha(t, 0.1, 1)), t > 0 && t < 0.5);
-        }
+        [["dau", 0], ["than", 0.34]].forEach(([k, tre]) => {
+          const t = pha(p, tre, tre + 0.66), a = EOR.CHO[k], q = quanh(a, tu(EARTH.r + (k === "dau" ? 15 : 20), R, muot(t / 0.8))), g = a + NGANG + NGANG * muot(pha(t, 0.1, 1));
+          if (k === "dau") drawCSM(q.x, q.y, K, g, t > 0 && t < 0.5);
+          else { if (t > 0 && t < 0.5) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(g); ctx.scale(K, K); drawEngineFlame(21, 0.95); ctx.restore(); } drawThan(q.x, q.y, K, g); }
+        });
       } else if (currentStepIndex === 1) {
-        const a = EOR.goc(p), q = quanh(a, tu(EARTH.r + 15, R, muot(p / 0.3))), giay = MISSION_MODES.eor.steps[1].duration / 100;
-        drawCSM(q.x, q.y, K, a + NGANG + NGANG * muot(p / 0.4), p < 0.26);
-        for (let n = 1; n <= 3; n++) {
-          const troi = (p - EOR.gap[n]) * giay, w = muot(troi / 2.2), b = tu(CHO[n], a - XA[n] / R, w), m = quanh(b, tu(TRONG, R, w));
-          if (troi < 0) { ctx.save(); ctx.strokeStyle = "rgba(245,158,11,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(m.x, m.y, 18, 0, PI * 2); ctx.stroke(); ctx.restore(); }
-          drawManh(n, m.x, m.y, K, b + PI);
+        const a = EOR.goc(p), giay = MISSION_MODES.eor.steps[1].duration / 100, tren = (g, rr = R) => Object.assign(quanh(g, rr), { a: g + Math.PI });
+        const gDau = p < EOR.c2 ? EOR.cho("dau", p) : a, gThan = p < EOR.c1 ? EOR.cho("than", p) : a - THAN / R, duoi = tren(a - DUOI / R, tu(EARTH.r + 17, R, muot(p / 0.28)));
+        duoi.a -= NGANG * (1 - muot(p / (EOR.c1 * 0.97)));
+        ghiVet('duoi', duoi.x, duoi.y);
+        ca(tren(gDau), tren(gThan), duoi, p < 0.26 && "duoi");
+        // Chớp nhẹ ở chỗ vừa chạm nhau
+        for (const [c, d] of [[EOR.c1, 52 * K], [EOR.c2, 11 * K]]) {
+          const t = (p - c) * giay / 0.8; if (t < 0 || t > 1) continue;
+          const m = quanh(a - d / R, R); ctx.save(); ctx.globalAlpha = 1 - t; ctx.strokeStyle = "#ffcf70"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(m.x, m.y, 10 + 18 * t, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
-        const diem = EOR.gap.filter((g, n) => n && (p - g) * giay > 1.5).length;                                     // bảng điểm phía trên quỹ đạo
-        nhan(diem < 3 ? "Đã nối " + diem + "/3" : "Đủ 3/3, thành một con tàu", EARTH.x, EARTH.y - R - 22, "#ffcf70");
+        if (p >= EOR.c1) {                                                                       // bên phải quỹ đạo, khỏi chạm bảng thông tin phía trên
+          ctx.fillStyle = "#ffcf70";
+          note(p < EOR.c2 ? "Đuôi đã ghép vào thân" : "Đủ đầu, thân, đuôi", EARTH.x + R * 0.72, EARTH.y - R * 0.88, "600 11px Be Vietnam Pro", "left");
+        }
       } else if (currentStepIndex === 2) {
         const dich = { x: x - 66, y: y - CAO }, L = tren_duong(null, dich), m0 = Math.min(1.5, 530 / L);
-        const s = L * ((p * p * p - 2 * p * p + p) * m0 + 3 * p * p - 2 * p * p * p), q = tren_duong(s, dich);
-        drawCSM(q.x, q.y, K, q.a);
-        for (let n = 1; n <= 3; n++) { const m = tren_duong(s - XA[n], dich); drawManh(n, m.x, m.y, K, m.a, n === 3 && p < 0.35); }
-      } else if (currentStepIndex === 3) {
-        const xuong = muot(pha(p, 0.3, 0.6)), len = pha(p, 0.68, 1);
-        const q = len ? { x: tu(x, cuoi.x, len * len * len), y: tu(y - DAT, cuoi.y, len * len) } : { x: tu(x - 66, x, muot(pha(p, 0, 0.42))), y: y - tu(CAO, DAT, xuong) };
-        q.a = len ? NGHIENG * muot(pha(p, 0.72, 1)) : NGANG * (1 - muot(pha(p, 0, 0.44)));
-        nguyen(q, (xuong > 0.02 && xuong < 0.995) || len > 0);
+        const s = L * ((p * p * p - 2 * p * p + p) * m0 + 3 * p * p - 2 * p * p * p);
+        ca(tren_duong(s, dich), tren_duong(s - THAN, dich), tren_duong(s - DUOI, dich), p < 0.35 && "duoi");
       } else {
-        const BO = [0, 0.66, 0.5, 0.34], q = nhaVe(cuoi, p), con = [1, 2, 3].filter(n => p < BO[n]).length;                                        // bỏ đuôi trước, rồi tới thân
-        for (let n = 3; n > con; n--) {
-          const g = nhaVe(cuoi, BO[n]), m = lui(g, XA[n]), u = pha(p, BO[n], 1), k = 1 - 0.6 * muot(u);
-          drawManh(n, m.x + (q.x - g.x) * k, m.y + (q.y - g.y) * k - 16 * u * u, K, g.a + 0.5 * u * u);
+        const nguyen = (q, dot, con = 2) => { const t = Object.assign(lui(q, THAN), { a: q.a }), d = Object.assign(lui(q, DUOI), { a: q.a }); ca(q, con > 0 && t, con > 1 && d, dot && (con > 1 ? "duoi" : "dau")); };
+        if (currentStepIndex === 3) {
+          const xuong = muot(pha(p, 0.3, 0.6)), len = pha(p, 0.68, 1);
+          const q = len ? { x: tu(x, cuoi.x, len * len * len), y: tu(y - DAT, cuoi.y, len * len) } : { x: tu(x - 66, x, muot(pha(p, 0, 0.42))), y: y - tu(CAO, DAT, xuong) };
+          q.a = len ? NGHIENG * muot(pha(p, 0.72, 1)) : NGANG * (1 - muot(pha(p, 0, 0.44)));
+          nguyen(q, (xuong > 0.02 && xuong < 0.995) || len > 0);
+        } else {
+          const BO = [[0.6, THAN], [0.38, DUOI]], q = nhaVe(cuoi, p), con = BO.filter(b => p < b[0]).length;                                       // bỏ đuôi trước, rồi tới thân
+          BO.forEach(([c, d], i) => {
+            if (p < c) return; const g = nhaVe(cuoi, c), m = lui(g, d), u = pha(p, c, 1), k = 1 - 0.6 * muot(u);
+            (i ? drawDuoi : drawThan)(m.x + (q.x - g.x) * k, m.y + (q.y - g.y) * k - 16 * u * u, K, g.a + 0.5 * u * u);
+          });
+          nguyen(q, p < 0.22, con);
+          if (con < 2) nhan(con ? "Bỏ lại đuôi tàu" : "Bỏ lại thân tàu, chỉ đầu tàu về nhà", q.x + 20, q.y - 46, "#ff9a8f");
         }
-        nguyen(q, p < 0.22, con);
-        if (con < 3) nhan(con ? "Bỏ lại mảnh " + (con + 1) : "Chỉ đầu tàu về nhà", q.x + 20, q.y - 46, "#ff9a8f");
       }
     }
 
