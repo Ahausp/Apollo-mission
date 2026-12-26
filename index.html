@@ -1207,7 +1207,7 @@
         return Object.assign(tren(g, tu(EARTH.r + 1 + (DAY[k][0] + DAI_DAY) * K, R, muot(u / 0.8))), { a: g + NGANG + NGANG * muot(pha(u, 0.08, 1)) });
       };
       // Phần sau (q) áp dần vào đúng trục của phần trước (truoc) khi còn cách ho; tới lúc chạm thì đã thẳng hàng
-      const apTruc = (q, truoc, d, ho) => { const w = 1 - muot(ho / 85), m = lui(truoc, d + ho); return { x: tu(q.x, m.x, w), y: tu(q.y, m.y, w), a: tu(q.a, m.a, w) }; };
+      const HO = 60, apTruc = (q, truoc, d, ho) => { const w = 1 - muot(ho / HO), m = lui(truoc, d + ho); return { x: tu(q.x, m.x, w), y: tu(q.y, m.y, w), a: tu(q.a, m.a, w) }; };
       // Tư thế thật: đã ghép thì cả cụm là một khối thẳng, không uốn theo quỹ đạo
       const phan = (k, t) => {
         const dau = rieng("dau", t); if (k === "dau") return dau;
@@ -1234,7 +1234,7 @@
         const q = khop("dau", t), A = xa(1), B = gan(q, A);
         return t < c2 + 1.1 ? MAY.doi(A, B, muot(pha(t, c2 - 2.8, c2 - 0.3)), q) : MAY.doi(B, MAY.HET, muot(pha(t, c2 + 1.1, HET)), q);
       };
-      return { K, THAN, DUOI, R, G1, G2, DAY, PHONG, nha, phan, khop, may, c1, c2 };
+      return { K, THAN, DUOI, R, G1, G2, DAY, PHONG, nha, rieng, phan, khop, may, c1, c2 };
     })();
     let duongDi = {};
     // Vị trí trên đường bay theo quãng đường s: s < 0 còn trên quỹ đạo Trái Đất, s > 0 đã rời quỹ đạo
@@ -1261,7 +1261,7 @@
         const t = currentStepIndex ? EOR.G1 + p * EOR.G2 : p * EOR.G1, { c1, c2 } = EOR, KE = ["dau", "duoi", "than"], q = {};
         vongTron(EARTH, R, "rgba(245,158,11,.4)");
         for (const k of KE) q[k] = EOR.phan(k, t);
-        if (t > EOR.PHONG.duoi[0]) ghiVet('duoi', q.duoi.x, q.duoi.y);
+        if (t > EOR.PHONG.duoi[0]) { const v = EOR.rieng("duoi", t); ghiVet('duoi', v.x, v.y); }      // vệt bay đi đúng theo vòng quỹ đạo cho mượt
         const nhaDuoi = EOR.nha("duoi");
         ca(q.dau, q.than, q.duoi, t > nhaDuoi + 0.4 && t < c1 && "duoi");                          // nhả tên lửa đẩy xong, đuôi tự đốt động cơ để tới chỗ thân
         for (const k of KE) {                                                                      // tên lửa đẩy: đưa phần của nó lên, rồi rơi dần về Trái Đất và mờ đi
