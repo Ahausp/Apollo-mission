@@ -416,10 +416,10 @@
       eor: {
         title: "Earth Orbit Rendezvous (Ghép nối trên quỹ đạo Trái Đất)",
         hardwareName: "Đầu, thân và đuôi",
-        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia thành nhiều phần, phóng bằng tên lửa nhỏ hơn rồi ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn ba phần: đầu tàu chở người, thân chứa nhiên liệu, đuôi có động cơ. Theo tài liệu NASA năm 1962, phần không người lên trước, phần chở người lên sau cùng.",
+        hardwareDesc: "Con tàu quá nặng cho một lần phóng, nên được chia thành nhiều phần, mỗi phần phóng bằng một tên lửa nhỏ hơn rồi ghép lại trên quỹ đạo Trái Đất. Hình vẽ rút gọn còn ba phần: đầu tàu chở người, thân chứa nhiên liệu, đuôi có động cơ. Theo tài liệu NASA năm 1962, phần không người lên trước, phần chở người lên sau cùng.",
         steps: [
-          { title: "1. Phóng thân và đuôi lên trước", desc: "Hai phần không người lên trước. Đuôi có động cơ bay tới, chạm thân là ghép.", duration: 1000 },
-          { title: "2. Đầu tàu chở người lên sau cùng", desc: "Thân và đuôi tiến tới, chạm lưng đầu tàu là khóa liền.", duration: 1200 },
+          { title: "1. Phóng thân và đuôi lên trước", desc: "Hai phần không người, mỗi phần một tên lửa đẩy. Đuôi bay tới, chạm thân là ghép.", duration: 1000 },
+          { title: "2. Đầu tàu chở người lên sau cùng", desc: "Đầu tàu có tên lửa riêng. Thân và đuôi tiến tới, chạm lưng đầu tàu là khóa liền.", duration: 1200 },
           { title: "3. Đủ tàu, lên đường", desc: "Đầu, thân, đuôi đã thành một con tàu hoàn chỉnh, rời Trái Đất.", duration: 1000 },
           { title: "4. Hạ cánh rồi cất cánh", desc: "Cả con tàu dựng đứng, đáp xuống, rồi rời Mặt Trăng.", duration: 1200 },
           { title: "5. Trở về Trái Đất", desc: "Gần tới nơi, tàu bỏ lại đuôi rồi tới thân, chỉ đầu tàu về nhà.", duration: 900 }
@@ -819,7 +819,7 @@
       ctx.scale(view.k * camera.zoom, view.k * camera.zoom);
 
       drawStars();
-      const may = currentMode === 'lor' ? LOR.may() : { x: 0, y: 0, z: 1 };   // máy quay tự tiến lại gần lúc ghép nối
+      const may = currentMode === 'lor' ? LOR.may() : currentMode === 'eor' ? EOR.may() : MAY.HET;   // máy quay tự tiến lại gần lúc ghép nối
       phong = may.z; ctx.scale(phong, phong); ctx.translate(-may.x, -may.y);
       goc0 = ctx.getTransform();
       drawEarth(); drawMoon(); veVet();
@@ -1019,6 +1019,14 @@
       vo() { hinh([[-13, 0], [-7, -40], [7, -40], [13, 0]], kimLoai(13), "#64748b"); ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, 0); ctx.stroke(); },
       thap() { ctx.strokeStyle = "#ff9a8f"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-4, -69); ctx.lineTo(0, -80); ctx.lineTo(4, -69); ctx.stroke(); hinh([[-2, -78], [-2, -90], [0, -95], [2, -90], [2, -78]], "#f8fafc", "#94a3b8"); }
     };
+    // Tên lửa đẩy một tầng của EOR, nối ngay dưới một phần tàu (y0: đáy của phần đó, r0: nửa bề ngang chỗ nối)
+    const DAI_DAY = 32;
+    function drawTenLuaDay(y0, r0, lua) {
+      if (lua) drawEngineFlame(y0 + 31, 1.5);
+      for (const x of [-4.5, 4.5]) loa(x, y0 + 26, 4.4);
+      hinh([[-r0, y0], [r0, y0], [10, y0 + 6], [10, y0 + 27], [-10, y0 + 27], [-10, y0 + 6]], kimLoai(10), "#64748b");
+      ctx.fillStyle = "#475569"; ctx.fillRect(-10, y0 + 8, 20, 4); ctx.fillRect(-10, y0 + 15, 10, 9);
+    }
     // Bốn tấm vỏ bung ra: hai tấm bên bật sang hai phía, tấm sau và tấm trước xoay mỏng dần rồi trôi đi (u: giây từ lúc bung)
     function drawTamVo(u, truoc) {
       const mo = muot(u / 2.6), xa = 12 * u, lui = 5 * u; ctx.save(); ctx.globalAlpha *= 1 - pha(u, 1.2, 2.5);
@@ -1155,24 +1163,66 @@
       }
     }
 
+    /* Máy quay tự tiến lại gần: { x, y, z } = điểm nằm giữa khung và độ phóng. Các góc máy nối nhau liền mạch. */
+    const MAY = {
+      HET: { x: 0, y: 0, z: 1 },                                                                                     // toàn cảnh
+      thap: () => view.h < 200,                                                                                      // khung quá thấp để thấy trọn một vòng bay
+      to: () => Math.min(1.9, (view.h - 26) / 100, view.w / 180),                                                    // cỡ vẽ con tàu trên màn hình lúc nhìn gần
+      quanhSao(o, r, max, ben) {                                                                                     // nhìn gần một thiên thể mà vẫn thấy trọn vòng bay quanh nó
+        const z = Math.max(1, Math.min(max, (ben < 0 ? view.tren : view.h / 2) / r / view.k)), lui = view.w / 2 - r * view.k * z - 8;
+        return { x: o.x - (ben < 0 ? Math.max(o.x * view.k, -lui) : Math.min(o.x * view.k, lui)) / (view.k * z), y: 0, z };
+      },
+      bam: (q, a, d, z) => ({ x: q.x - Math.sin(a) * d, y: q.y + Math.cos(a) * d - 9 / (view.k * z), z }),           // bám theo một điểm trên con tàu
+      doi(A, B, b, q) {                                                                                              // chuyển từ góc máy A sang B, giữ cho điểm q trượt đều trên màn hình
+        const z = Math.pow(A.z, 1 - b) * Math.pow(B.z, b), g = k => ((1 - b) * A.z * (q[k] - A[k]) + b * B.z * (q[k] - B[k])) / z;
+        return { x: q.x - g("x"), y: q.y - g("y"), z };
+      }
+    };
     /* EOR: phần không người (thân, đuôi) lên trước, đầu tàu chở người lên sau cùng.
        Mọi phần bay trên cùng một quỹ đạo. Đuôi có động cơ nên là bên tiến tới: mũi phần sau
        chạm đuôi phần trước là khóa lại ngay, từ đó cả cụm bay chung.
        t là số giây tính từ đầu giai đoạn 1, chạy liền qua hai giai đoạn đầu. */
     const EOR = (() => {
-      const PI = Math.PI, K = 0.9, THAN = 31 * K, DUOI = 64 * K, R = 135;                      // THAN, DUOI: khoảng cách từ đầu tàu tới tâm thân và tâm đuôi
+      const PI = Math.PI, K = 0.9, THAN = 31 * K, DUOI = 64 * K, R = 146;                      // THAN, DUOI: khoảng cách từ đầu tàu tới tâm thân và tâm đuôi
       const [G1, G2] = MISSION_MODES.eor.steps.map(b => b.duration / 100), HET = G1 + G2;
-      const MOC = [[2.2, 0], [6.2, 0.25], [HET - 5, 0.25], [HET, 0.39]];                       // [giây, tốc độ góc] của đuôi, ở giữa hai mốc thì đổi đều
+      const MOC = [[2.2, 0], [6.2, 0.25], [HET - 5, 0.25], [HET, 0.363]];                      // [giây, tốc độ góc] của đuôi, ở giữa hai mốc thì đổi đều
       const quet = t => MOC.reduce((s, [b, w1], i) => {
         if (!i) return s; const [a, w0] = MOC[i - 1], u = Math.max(0, Math.min(b, t) - a);
         return s + w0 * u + (w1 - w0) * u * u / (2 * (b - a));
       }, 0);
       const T0 = 1.5 * PI - quet(HET), goc = t => T0 + quet(t);                                // góc chỗ của đầu tàu, tính theo đuôi đang bay
-      const PHONG = { than: [0, 4.6], duoi: [2.2, 7.6], dau: [G1 + 0.4, G1 + 5.4] };           // lúc rời mặt đất và lúc đã nằm dọc quỹ đạo
-      const CHO = { than: 0.22 * PI, dau: 0.95 * PI }, troi = u => 0.03 * (u <= 0 ? 0 : u < 1 ? u * u / 2 : u - 0.5);
+      const PHONG = { than: [0.2, 4.8], duoi: [2.2, 7.6], dau: [G1 + 0.9, G1 + 5.9] };         // lúc rời mặt đất và lúc đã nằm dọc quỹ đạo
+      const DAY = { than: [21, 9], duoi: [12, 9], dau: [10, 7] };                              // chỗ nối với tên lửa đẩy: [đáy, nửa bề ngang]
+      const nha = k => PHONG[k][0] + 0.5 * (PHONG[k][1] - PHONG[k][0]);                        // lúc nhả tên lửa đẩy
+      const CHO = { than: 0.24 * PI, dau: 0.96 * PI }, troi = u => 0.03 * (u <= 0 ? 0 : u < 1 ? u * u / 2 : u - 0.5);
       const cho = (k, t) => CHO[k] + troi(t - PHONG[k][1] + 1);                                // góc lúc còn nằm chờ, trôi rất chậm
       const cham = (k, d) => { let a = 0, b = HET; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; goc(m) - d / R < cho(k, m) ? a = m : b = m; } return a; };
-      return { K, THAN, DUOI, R, G1, PHONG, goc, cho, c1: cham("than", THAN), c2: cham("dau", 0) };   // c1: đuôi chạm thân; c2: thân chạm đầu
+      const c1 = cham("than", THAN), c2 = cham("dau", 0);                                      // c1: đuôi chạm thân; c2: thân chạm đầu
+      const tren = (a, r = R) => ({ x: EARTH.x + Math.cos(a) * r, y: EARTH.y + Math.sin(a) * r });
+      // Tư thế một phần tàu ở giây t: đứng thẳng rời mặt đất, rồi nghiêng dần cho nằm dọc quỹ đạo
+      const phan = (k, t) => {
+        const g = k === "duoi" ? goc(t) - DUOI / R : k === "than" ? (t < c1 ? cho(k, t) : goc(t) - THAN / R) : t < c2 ? cho(k, t) : goc(t);
+        const [b0, b1] = PHONG[k], u = pha(t, b0, b1);
+        return Object.assign(tren(g, tu(EARTH.r + 1 + (DAY[k][0] + DAI_DAY) * K, R, muot(u / 0.8))), { a: g + NGANG + NGANG * muot(pha(u, 0.08, 1)) });
+      };
+      // Khớp nối mà máy quay nhìn vào; lúc chạm nhau tốc độ đổi đột ngột nên cho máy quay đổi theo từ từ
+      const khop = (k, t) => {
+        const w = cho(k, t), d = goc(t) - (k === "than" ? THAN / R : 0) - w, D = 0.2;
+        return tren(w + (d < -D ? 0 : d > D ? d : (d + D) * (d + D) / (4 * D)) - (k === "than" ? 21 : 10) * K / R);
+      };
+      const may = () => {
+        if (currentStepIndex > 1) return MAY.HET;
+        const t = (currentStepIndex ? G1 : 0) + stepProgress * (currentStepIndex ? G2 : G1), thap = MAY.thap();
+        const xa = i => thap ? { x: EARTH.x + (i ? -0.5 : 0.6) * R, y: (i ? 0.5 : 0.08) * R, z: Math.max(1, 0.6 / view.k) } : MAY.quanhSao(EARTH, R + 14, 1.6, -1);
+        const zxa = xa(0).z, z = Math.max(zxa, Math.min(1.9 * zxa, MAY.to() / (K * view.k)));          // phóng thêm tối đa 1,9 lần, để máy quay ra vào không gấp
+        // Phóng gần ngay tại chỗ khớp nối, chỉ đẩy nó vào trong khi quá sát mép, để cảnh không bị lia ngang
+        const kep = (v, a, b) => a > b ? (a + b) / 2 : Math.max(a, Math.min(b, v)), le = Math.min(130, view.w * 0.32), co = MAY.to() / 1.9;
+        const gan = (q, A) => ({ x: q.x - kep((q.x - A.x) * view.k * A.z, le - view.w / 2, view.w / 2 - le) / (view.k * z), y: q.y - kep((q.y - A.y) * view.k * A.z, 104 * co - view.tren, view.h / 2 - 148 * co) / (view.k * z), z });
+        if (t < c1 + 2.5) { const q = khop("than", t), A0 = xa(0), A1 = xa(1), w = muot(pha(t, c1 - 0.4, c1 + 1.8)), A = { x: tu(A0.x, A1.x, w), y: tu(A0.y, A1.y, w), z: A0.z }; return MAY.doi(A, gan(q, A), t < c1 ? muot(pha(t, c1 - 3, c1 - 0.4)) : 1 - muot(pha(t, c1 + 0.5, c1 + 2.5)), q); }
+        const q = khop("dau", t), A = xa(1), B = gan(q, A);
+        return t < c2 + 1.1 ? MAY.doi(A, B, muot(pha(t, c2 - 2.8, c2 - 0.3)), q) : MAY.doi(B, MAY.HET, muot(pha(t, c2 + 1.1, HET)), q);
+      };
+      return { K, THAN, DUOI, R, G1, G2, DAY, PHONG, nha, phan, khop, may, c1, c2 };
     })();
     let duongDi = {};
     // Vị trí trên đường bay theo quãng đường s: s < 0 còn trên quỹ đạo Trái Đất, s > 0 đã rời quỹ đạo
@@ -1196,25 +1246,31 @@
       // Vẽ thân sau cùng để nó phủ lên hai khớp nối
       const ca = (dau, than, duoi, dot) => { if (dau) drawCSM(dau.x, dau.y, K, dau.a, dot === "dau"); if (duoi) drawDuoi(duoi.x, duoi.y, K, duoi.a, dot === "duoi"); if (than) drawThan(than.x, than.y, K, than.a); };
       if (currentStepIndex < 2) {
-        const t = currentStepIndex ? EOR.G1 + p * MISSION_MODES.eor.steps[1].duration / 100 : p * EOR.G1, a = EOR.goc(t);
+        const t = currentStepIndex ? EOR.G1 + p * EOR.G2 : p * EOR.G1, { c1, c2 } = EOR, KE = ["dau", "duoi", "than"], q = {};
         vongTron(EARTH, R, "rgba(245,158,11,.4)");
-        // Một phần tàu ở góc g: lúc phóng thì đứng thẳng rời mặt đất, rồi nghiêng dần cho nằm dọc quỹ đạo
-        const phan = (k, g, day) => {
-          const [b0, b1] = EOR.PHONG[k], u = pha(t, b0, b1);
-          return Object.assign(quanh(g, tu(EARTH.r + day, R, muot(u / 0.8))), { a: g + NGANG + NGANG * muot(pha(u, 0.08, 1)), lua: u > 0 && u < 0.5 });
-        };
-        const dau = phan("dau", t < EOR.c2 ? EOR.cho("dau", t) : a, 15), than = phan("than", t < EOR.c1 ? EOR.cho("than", t) : a - THAN / R, 20), duoi = phan("duoi", a - DUOI / R, 17);
-        if (than.lua) { ctx.save(); ctx.translate(than.x, than.y); ctx.rotate(than.a); ctx.scale(K, K); drawEngineFlame(21, 0.95); ctx.restore(); }
-        if (t > EOR.PHONG.duoi[0]) ghiVet('duoi', duoi.x, duoi.y);
-        ca(dau, than, duoi, dau.lua ? "dau" : duoi.lua && "duoi");
-        // Chớp nhẹ ở chỗ vừa chạm nhau
-        for (const [c, d] of [[EOR.c1, 52 * K], [EOR.c2, 11 * K]]) {
-          const u = (t - c) / 0.8; if (u < 0 || u > 1) continue;
-          const m = quanh(a - d / R, R); ctx.save(); ctx.globalAlpha = 1 - u; ctx.strokeStyle = "#ffcf70"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(m.x, m.y, 10 + 18 * u, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        for (const k of KE) q[k] = EOR.phan(k, t);
+        if (t > EOR.PHONG.duoi[0]) ghiVet('duoi', q.duoi.x, q.duoi.y);
+        const nhaDuoi = EOR.nha("duoi");
+        ca(q.dau, q.than, q.duoi, t > nhaDuoi + 0.4 && t < c1 && "duoi");                          // nhả tên lửa đẩy xong, đuôi tự đốt động cơ để tới chỗ thân
+        for (const k of KE) {                                                                      // tên lửa đẩy: đưa phần của nó lên, rồi rơi dần về Trái Đất và mờ đi
+          const u = t - EOR.nha(k), [y0, r0] = EOR.DAY[k]; if (u > 3) continue;
+          let o = q[k], m = 1;
+          if (u > 0) {
+            const a = EOR.phan(k, EOR.nha(k)), b = EOR.phan(k, EOR.nha(k) + 0.02), dx = a.x - EARTH.x, dy = a.y - EARTH.y, r = Math.hypot(dx, dy), w = -5 * u * u;
+            o = { x: a.x + (b.x - a.x) * 25 * u + dx / r * w, y: a.y + (b.y - a.y) * 25 * u + dy / r * w, a: a.a }; m = 1 - pha(u, 1.3, 2.9);
+          }
+          ctx.save(); ctx.globalAlpha = m; ctx.translate(o.x, o.y); ctx.rotate(o.a); ctx.scale(K, K);
+          if (u > 0) { ctx.translate(0, y0 + 15 + 5 * u); ctx.rotate(0.35 * u); ctx.translate(0, -y0 - 15); }
+          drawTenLuaDay(y0, r0, u < 0 && t > EOR.PHONG[k][0]); ctx.restore();
         }
-        if (t >= EOR.c1) {                                                                       // bên phải quỹ đạo, khỏi chạm bảng thông tin phía trên
-          ctx.fillStyle = "#ffcf70";
-          note(t < EOR.c2 ? "Đuôi đã ghép vào thân" : "Đủ đầu, thân, đuôi", EARTH.x + R * 0.72, EARTH.y - R * 0.88, "600 11px Be Vietnam Pro", "left");
+        for (const [c, k] of [[c1, "than"], [c2, "dau"]]) { const m = EOR.khop(k, t), g = q[k].a, d = (k === "than" ? 21 : 10) * K; if (t >= c) loe(q[k].x - Math.sin(g) * d, q[k].y + Math.cos(g) * d, t - c); }
+        // Chữ: lúc ghép thì đi theo con tàu, lúc phóng thì nằm bên phải quỹ đạo (khung thấp: ở mép trên)
+        const px = v => v / (view.k * phong), theo = (chu, k) => { const o = EOR.khop(k, t), cao = (o.y - EOR.may().y) / px(1) + view.tren; nhan(chu, o.x, o.y - px(Math.min(88, cao - 14)), "#ffcf70"); };
+        if (t >= c1 && t < c1 + 2.4) theo("Đuôi đã ghép vào thân", "than");
+        else if (t >= c2 && t < c2 + 3.4) theo("Đủ đầu, thân, đuôi", "dau");
+        else if (KE.some(k => t > EOR.nha(k) && t < EOR.nha(k) + 1.8)) {
+          const m = EOR.may(); ctx.fillStyle = "#ffcf70";
+          if (MAY.thap()) nhan("Bỏ tên lửa đẩy", m.x, m.y - px(view.h / 2 - 16), "#ffcf70"); else note("Bỏ tên lửa đẩy", EARTH.x + R * 0.72, EARTH.y - R * 0.86, "600 11px Be Vietnam Pro", "left");
         }
       } else if (currentStepIndex === 2) {
         const dich = { x: x - 66, y: y - CAO }, L = tren_duong(null, dich), m0 = Math.min(1.5, 530 / L);
@@ -1287,21 +1343,10 @@
         const f = quet([[0, v0], [1.2, v0], [5, vc], [16.5, vc], [20.5, vm], [22.8, vm], [H, ve]], t) / L;
         return cong({ x: EARTH.x, y: EARTH.y - R }, NGANG, L / 3, { x: MOON.x, y: MOON.y - oR }, NGANG, L / 3, Math.min(1, f));
       };
-      /* Máy quay: { x, y, z } = điểm nằm giữa khung và độ phóng. Các góc máy nối nhau liền mạch:
-         gần Trái Đất lúc phóng, bám theo tàu lúc ghép nối, gần Mặt Trăng, toàn cảnh trên đường về, gần Trái Đất lúc hạ cánh. */
-      const to = () => Math.min(1.9, (view.h - 26) / 100, view.w / 180);                                             // cỡ vẽ con tàu trên màn hình lúc nhìn gần
-      const quanhSao = (o, r, max, ben) => {                                                                         // nhìn gần một thiên thể mà vẫn thấy trọn vòng bay quanh nó
-        const z = Math.max(1, Math.min(max, (ben < 0 ? view.tren : view.h / 2) / r / view.k)), lui = view.w / 2 - r * view.k * z - 8;
-        return { x: o.x - (ben < 0 ? Math.max(o.x * view.k, -lui) : Math.min(o.x * view.k, lui)) / (view.k * z), y: 0, z };
-      };
-      const bam = (q, a, d, z) => ({ x: q.x - Math.sin(a) * d, y: q.y + Math.cos(a) * d - 9 / (view.k * z), z });
-      const doi = (A, B, b, q) => {                                                                                  // chuyển từ góc máy A sang B, giữ cho điểm q trượt đều trên màn hình
-        const z = Math.pow(A.z, 1 - b) * Math.pow(B.z, b), g = k => ((1 - b) * A.z * (q[k] - A[k]) + b * B.z * (q[k] - B[k])) / z;
-        return { x: q.x - g("x"), y: q.y - g("y"), z };
-      };
-      const thap = () => view.h < 200;
+      // Máy quay: gần Trái Đất lúc phóng, bám theo tàu lúc ghép nối, gần Mặt Trăng, toàn cảnh trên đường về, gần Trái Đất lúc hạ cánh
+      const { thap, to, quanhSao, bam, doi } = MAY;
       const may = () => {
-        const i = currentStepIndex, t = stepProgress * G[i], HET = { x: 0, y: 0, z: 1 }, z = Math.max(1, to() / (K * view.k));
+        const i = currentStepIndex, t = stepProgress * G[i], HET = MAY.HET, z = Math.max(1, to() / (K * view.k));
         const dat = q => {                                                                                       // khung quá thấp để thấy trọn vòng bay thì bám theo tên lửa, vẫn để lộ một phần Trái Đất
           if (!thap()) return quanhSao(EARTH, vong() + 8, 1.7, -1);
           return { x: EARTH.x + (q.x - EARTH.x) * 0.78, y: (q.y - EARTH.y) * 0.78, z: Math.max(1, 0.8 / view.k) };
