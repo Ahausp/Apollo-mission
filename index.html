@@ -1095,8 +1095,8 @@
     function drawLM(x, y, scale = 1, angle = 0, separatedAscent = false, isDead = false, thrust = false, mo = 1) {
       ghiVet('lm', x, y);
       ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(scale, scale);
-      if (!separatedAscent) drawDescentStage(0, 0, 1, 0, mo); 
-      drawAscentStage(0, 0, 1, 0, isDead, thrust); 
+      if (!separatedAscent) { if (thrust) drawEngineFlame(14, 0.9); drawDescentStage(0, 0, 1, 0, mo); }     // hạ cánh bằng động cơ của tầng dưới
+      drawAscentStage(0, 0, 1, 0, isDead, thrust && separatedAscent); 
       ctx.restore();
     }
 
